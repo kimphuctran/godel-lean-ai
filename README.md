@@ -4,6 +4,8 @@ English · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng V
 
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · Univ. Lille, ENSAIT, GEMTEX · IAD, Dong A University
 
+[Open the interactive lab](https://kimphuctran.github.io/godel-lean-ai/) · Interactive Gödel encoder/decoder, real Lean Web checking and six-case AI decision simulator (EN/FR/NL/VI).
+
 [Read the preprint (PDF)](paper/preprint.pdf) · [Bản tiếng Việt (PDF)](paper/preprint-vi.pdf) · [XeLaTeX sources](paper/) · [Code and recorded results](reproducibility/)
 
 A ticket is valid at noon. Access is revoked a minute later. At 12:02 a server still sees the same unexpired ticket. Can it safely decide whether to grant access?

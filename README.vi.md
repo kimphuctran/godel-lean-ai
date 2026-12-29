@@ -4,6 +4,8 @@
 
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · Univ. Lille, ENSAIT, GEMTEX · IAD, Dong A University
 
+[Mở lab tương tác](https://kimphuctran.github.io/godel-lean-ai/?lang=vi) · Mã hóa Gödel, kiểm tra trong Lean Web và mô phỏng sáu tình huống AI (EN/FR/NL/VI).
+
 [Bản tiếng Việt (PDF)](paper/preprint-vi.pdf) · [Bản gốc tiếng Anh (PDF)](paper/preprint.pdf) · [Mã nguồn XeLaTeX](paper/) · [Mã và kết quả](reproducibility/)
 
 Một phiếu truy cập được cấp lúc 12 giờ. Một phút sau, quyền truy cập bị thu hồi. Lúc 12 giờ 02, máy chủ vẫn chỉ thấy phiếu chưa hết hạn. Máy chủ có đủ thông tin để quyết định cho phép hay từ chối hay không?

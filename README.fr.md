@@ -4,6 +4,8 @@
 
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · Univ. Lille, ENSAIT, GEMTEX · IAD, Dong A University
 
+[Ouvrir le lab interactif](https://kimphuctran.github.io/godel-lean-ai/?lang=fr) · Codage de Gödel, vérification dans Lean Web et simulateur des six cas (EN/FR/NL/VI).
+
 [Prépublication en anglais](paper/preprint.pdf) · [Traduction vietnamienne](paper/preprint-vi.pdf) · [Sources XeLaTeX](paper/) · [Code et résultats](reproducibility/)
 
 Un droit accordé à midi est révoqué à 12 h 01. À 12 h 02, le serveur voit encore un ticket dont la date d’expiration n’est pas passée. De quelle information a-t-il besoin pour trancher ?

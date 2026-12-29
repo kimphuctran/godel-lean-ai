@@ -4,6 +4,8 @@
 
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · Univ. Lille, ENSAIT, GEMTEX · IAD, Dong A University
 
+[Open het interactieve lab](https://kimphuctran.github.io/godel-lean-ai/?lang=nl) · Gödelcodering, controle in Lean Web en simulator van zes AI-situaties (EN/FR/NL/VI).
+
 [Engelse preprint](paper/preprint.pdf) · [Vietnamese vertaling](paper/preprint-vi.pdf) · [XeLaTeX-bronbestanden](paper/) · [Code en resultaten](reproducibility/)
 
 Een gebruiker krijgt om 12.00 uur toegang. Een minuut later wordt die toestemming ingetrokken. Om 12.02 uur ziet de server nog steeds een toegangsbewijs dat niet verlopen is. Welke informatie heeft de server nodig om te beslissen?
