@@ -1,0 +1,3 @@
+'GodelAI.modusPonens' does not depend on any axioms
+'GodelAI.allowGate_sound' depends on axioms: [propext]
+'GodelAI.allowGate_exact' depends on axioms: [propext]

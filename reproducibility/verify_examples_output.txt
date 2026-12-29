@@ -1,0 +1,35 @@
+INTEGER CODES
+0=0 90
+0=S0 15750
+S0=S0 2263800
+theta 9000000000000000
+numeral_2 1080
+Sub(theta,2) 2630733585480
+
+B/CRT DOUBLING WITNESSES
+n=0 b=1 c=2 y=1
+moduli [3]
+remainders [1]
+quotients [0]
+DoubleSeq_witness_valid True
+n=2 b=1562 c=6 y=4
+moduli [7, 13, 19]
+remainders [1, 2, 4]
+quotients [223, 120, 82]
+DoubleSeq_witness_valid True
+n=4 b=439986504706 c=120 y=16
+moduli [121, 241, 361, 481, 601]
+remainders [1, 2, 4, 8, 16]
+quotients [3636252105, 1825670144, 1218799182, 914732858, 732090690]
+DoubleSeq_witness_valid True
+
+ZERO-ERROR CONFIDENCE CALCULATIONS
+n=200 p_upper=0.014867039231272
+n=298 p_upper=0.010002432437678
+n=299 p_upper=0.009969146792899
+sample_size_ratio=298.072852213222632
+minimum_n 299
+exact_298_boundary_fails True
+exact_299_boundary_holds True
+
+All finite-example checks passed.

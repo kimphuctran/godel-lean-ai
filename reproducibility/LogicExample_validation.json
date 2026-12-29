@@ -1,0 +1,25 @@
+{
+  "status": "verified",
+  "source_file": "LogicExample.lean",
+  "source_sha256": "c68ed84052f90c8997494bc9db0af1e265e468d56f28c5d11dd764c9f6004908",
+  "source_encoding": "ASCII",
+  "source_lines": 5,
+  "verification_date": "2026-12-29",
+  "verification_method": "Official Lean Web editor; complete editor source copied back and matched submitted string",
+  "editor_url": "https://live.lean-lang.org/",
+  "selected_environment": "Latest Mathlib with Lean v4.38.0-rc2",
+  "lean_version": "4.38.0-rc2",
+  "explicit_imports": [],
+  "errors": 0,
+  "warnings": 0,
+  "informational_messages": 1,
+  "source_round_trip_matches": true,
+  "axiom_dependencies": {
+    "modusPonens": []
+  },
+  "observed_output": [
+    "'modusPonens' does not depend on any axioms"
+  ],
+  "independent_external_kernel_audit_performed": false,
+  "native_decide_used": false
+}

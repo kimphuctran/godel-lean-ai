@@ -1,0 +1,16 @@
+{
+  "status": "checked_in_official_Lean_Web",
+  "date": "2026-12-29",
+  "version": "4.38.0-rc2",
+  "source_file": "LeanExamples.lean",
+  "sha256": "aac05c8118fe89859ad5ceae67c8f1a6c47d20591b6732d935d7fff0a57186f4",
+  "url": "https://live.lean-lang.org/",
+  "observed_info_messages": [
+    "'GodelAI.modusPonens' does not depend on any axioms",
+    "'GodelAI.allowGate_sound' depends on axioms: [propext]",
+    "'GodelAI.allowGate_exact' depends on axioms: [propext]"
+  ],
+  "observed_errors": 0,
+  "observed_warnings": 0,
+  "method": "Typed generic source into official Lean Web editor; inspected All Messages and rendered proof source. No independent external-kernel or comparator audit was performed."
+}

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-29",
+  "original_python": {
+    "source_file": "numerical_examples.py",
+    "origin": "Previous validated numerical companion",
+    "sha256": "dc7c3333ba0144663afc7d761476f3c0b960a55a3e3cca5086b7ddb6e6e3dc6e",
+    "source_modified": false,
+    "rerun_record": "Python_validation.json"
+  },
+  "lean_sources": {
+    "LeanExamples.lean": {
+      "validation_record": "Lean_validation.json",
+      "sha256": "aac05c8118fe89859ad5ceae67c8f1a6c47d20591b6732d935d7fff0a57186f4",
+      "matches_preserved_validation": true,
+      "source_modified": false
+    },
+    "DynamicAccess.lean": {
+      "validation_record": "DynamicAccess_validation.json",
+      "sha256": "d45dabc6ed5b8049c558b38892fa68c788333ca7d04ed063da7766063b943206",
+      "matches_preserved_validation": true,
+      "source_modified": false
+    },
+    "LogicExample.lean": {
+      "validation_record": "LogicExample_validation.json",
+      "sha256": "c68ed84052f90c8997494bc9db0af1e265e468d56f28c5d11dd764c9f6004908",
+      "matches_preserved_validation": true,
+      "source_modified": false
+    }
+  },
+  "new_python": {
+    "source_file": "verify_examples.py",
+    "sha256": "12fa96b12266b940f727770f69413bce1f6d1260a0abdcfd4c8005f911e802a9",
+    "run_record": "Python_validation.json"
+  },
+  "logs": {
+    "LeanExamples_observed_output.txt": "Messages extracted from the observed_info_messages field of the original Lean validation record.",
+    "DynamicAccess_observed_output.txt": "Byte-identical copy of the observed messages from the separately recorded dynamic-model check.",
+    "LogicExample_observed_output.txt": "Byte-identical copy of the observed message from the separately recorded ASCII-logic check."
+  },
+  "limitations": "All saved Lean validation records describe ordinary official Web editor checks; no independent external-kernel audit. Source hashes are integrity records, not independent proofs or deployment certificates.",
+  "observations": {
+    "source_file": "check_observations.py",
+    "sha256": "8e385d2d9c81446e0f676d75bc96be5e6a81c7822ff5f379cc41e5d2014fc9a8",
+    "run_record": "Python_validation.json"
+  },
+  "public_copy": "The original Lean and Python sources and observed output files are unchanged. Browser tab identifiers and editor URL fragments have been omitted from public validation records.",
+  "timing": {
+    "source_file": "check_timing.py",
+    "sha256": "22e2552e272ffeef38617c94af8083500f8f8f72ca2d53f2a2133e3d60607e77",
+    "run_record": "Python_validation.json"
+  }
+}

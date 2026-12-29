@@ -1,0 +1,5 @@
+Integer timing cases 10584
+Stale grant in split model [('read', 'revoke', 'use')]
+Atomic serial orders checked 2
+Query cost and coverage 1/6 14/15
+Session endpoint 0.09503385285530419

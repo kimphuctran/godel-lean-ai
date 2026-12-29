@@ -1,0 +1,47 @@
+{
+  "status": "verified",
+  "source_file": "DynamicAccess.lean",
+  "source_sha256": "d45dabc6ed5b8049c558b38892fa68c788333ca7d04ed063da7766063b943206",
+  "source_encoding": "ASCII",
+  "source_lines": 119,
+  "verification_date": "2026-12-29",
+  "verification_method": "Official Lean Web editor, with full-source clipboard round trip matching the submitted source and all diagnostics inspected",
+  "editor_url": "https://live.lean-lang.org/",
+  "selected_environment": "Latest Mathlib with Lean v4.38.0-rc2",
+  "lean_version": "4.38.0-rc2",
+  "explicit_imports": [],
+  "errors": 0,
+  "warnings": 0,
+  "informational_messages": 12,
+  "source_round_trip_matches": true,
+  "local_lean_available": false,
+  "independent_external_kernel_audit_performed": false,
+  "native_decide_used": false,
+  "axiom_dependencies": {
+    "GodelMonthly.executionGate_exact": [
+      "propext"
+    ],
+    "GodelMonthly.executionGate_sound": [
+      "propext"
+    ],
+    "GodelMonthly.epochMismatch": [
+      "propext"
+    ],
+    "GodelMonthly.expiredBlocked": [
+      "propext"
+    ],
+    "GodelMonthly.revokedBlocked": [
+      "propext"
+    ],
+    "GodelMonthly.stale_trace": [],
+    "GodelMonthly.reapproval_trace": [],
+    "GodelMonthly.expiry_trace": []
+  },
+  "evaluation_outputs": [
+    "(0, 4, true)",
+    "(2, 1, true, true, false)",
+    "(3, 2, true, true, false)",
+    "false"
+  ],
+  "scope": "Fixed principal and requested operation; natural-number time, immutable ticket, monotonically increasing unbounded epochs under the specified policy transitions, and one authoritative policy/time snapshot at execution. The source checks Boolean acceptance and concrete check-change-use traces. It does not formalize ticket authenticity, distributed propagation, hardware, a deployed service, or ongoing session cancellation."
+}

@@ -1,0 +1,1074 @@
+% Compile twice with XeLaTeX
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24.5mm,bottom=24mm,headheight=15pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{color}
+\usepackage{fancyvrb}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{xurl}
+\definecolor{ink}{rgb}{0.065,0.154,0.25}
+\definecolor{teal}{rgb}{0.015,0.33,0.36}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=teal]{hyperref}
+\setmainfont{Liberation Serif}[Ligatures=TeX]
+\setsansfont{Liberation Sans}[Scale=MatchLowercase]
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase,Ligatures=NoCommon]
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\Box\mdlgwhtsquare\let\square\mdlgwhtsquare}
+\DefineVerbatimEnvironment{CodeBlock}{Verbatim}{fontsize=\small,samepage=true,frame=leftline,framesep=7pt,rulecolor=\color{teal},xleftmargin=11pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{14pt}
+\widowpenalty=5000
+\clubpenalty=5000
+\hyphenation{Gödel Lean NIST}
+\linespread{1.03}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex plus -.5ex minus -.2ex}{1.1ex plus .1ex}{\normalfont\fontsize{15.6}{18.8}\selectfont\bfseries\color{ink}\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.3ex minus -.2ex}{.86ex plus .1ex}{\normalfont\fontsize{12.5}{15.3}\selectfont\bfseries\color{ink}\raggedright}}
+\newcommand{\runningline}[2]{\vbox{\hbox to\textwidth{\footnotesize\sffamily\color{teal}#1\hfil #2}\vskip5pt\color{teal}\hrule height.5pt}}
+\def\ps@preprint{\def\@oddhead{\runningline{Kim Phuc Tran}{Gödel, Lean và AI}}\def\@oddfoot{\footnotesize\sffamily\color{ink}Preprint\hfil\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@opening{\ps@preprint\def\@oddhead{\runningline{\textbf{PREPRINT}}{29 tháng 12 năm 2026}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{preprint}
+\hypersetup{pdftitle={Bộ kiểm tra chứng minh có thể bảo đảm điều gì? Gödel, Lean và AI},pdfauthor={Kim Phuc Tran}}
+
+\renewcommand{\refname}{Tài liệu tham khảo}
+\begin{document}
+\thispagestyle{opening}
+\begingroup\raggedright
+{\color{ink}\bfseries\fontsize{20.3}{27}\selectfont Bộ kiểm tra chứng minh có thể bảo đảm điều gì?\par}
+\vspace{2pt}
+{\color{teal}\fontsize{18}{21}\selectfont Gödel, Lean và AI\par}
+\vspace{11pt}
+{\bfseries\fontsize{13.4}{15.3}\selectfont Kim Phuc Tran\textsuperscript{1,2}\par}
+\vspace{4pt}
+\fontsize{9.5}{11.6}\selectfont
+\hangindent=1.5em\noindent\makebox[1.5em][l]{\textsuperscript{1}}Univ. Lille, ENSAIT, ULR 2461 -- GEMTEX -- Génie et Matériaux Textiles, F-59000 Lille, France\par
+\hangindent=1.5em\noindent\makebox[1.5em][l]{\textsuperscript{2}}International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, 33 Xo Viet Nghe Tinh Street, Da Nang, Vietnam\par
+\vspace{3pt}
+\noindent\href{mailto:kim-phuc.tran@ensait.fr}{kim-phuc.tran@ensait.fr}\qquad
+\href{https://orcid.org/0000-0002-6005-1497}{ORCID 0000-0002-6005-1497}\par
+\endgroup
+\vspace{11pt}
+\begingroup\small
+\noindent\textbf{Tóm tắt.} Khi nào mỗi câu hỏi đều có một câu trả lời kèm chứng nhận hữu hạn kiểm
+tra được? Với quyết định nhị phân, một hệ chứng nhận đúng đắn và đầy đủ
+tồn tại khi và chỉ khi câu trả lời là hàm tính được của thông tin quan
+sát. Hai ví dụ tách riêng hai yêu cầu. Để nhận biết định lý của một mở
+rộng nhất quán có hệ tiên đề liệt kê được của số học Peano, ngay cả mã
+hóa không mất thông tin cũng không đủ để chứng nhận cả hai loại câu trả
+lời. Câu Gödel và lần áp dụng thứ hai của phép dựng đường chéo giải
+thích vì sao. Với phiếu truy cập có thể bị thu hồi, chỉ hai diễn biến đã
+có thể gây trở ngại. Một chứng minh Lean kiểm tra cổng trên trạng thái
+cho trước. Đếm các diễn biến phù hợp với từng quan sát cho ta cận đạt
+được về tỷ lệ trả lời của hệ thống AI khi không được phép sai.\par
+\medskip
+
+
+\noindent\textbf{Từ khóa:} bất toàn Gödel; số học hóa; kiểm tra chứng minh; Lean; trí tuệ nhân tạo\par\smallskip
+
+\noindent\textbf{2020 Mathematics Subject Classification:} 03F40; 03B35; 68T01\par
+
+\endgroup
+\vspace{4pt}{\color{teal}\hrule height.5pt}
+
+\section{Nên tìm đến đâu?}\label{nuxean-tuxecm-ux111ux1ebfn-ux111uxe2u}
+
+Hãy hình dung một chương trình lần lượt xét các số tự nhiên. Đến số
+\(p\), nó kiểm tra xem \(p\) có mã hóa một chứng minh của câu đang xét
+hay không. Gặp chứng minh hợp lệ đầu tiên, chương trình dừng. Sau khi
+chương trình vừa bác bỏ ứng viên thứ một triệu lúc 12 giờ, người thiết
+kế nên cho nó làm gì tiếp?
+
+Ta có thể thử tính trước một điểm dừng từ chính câu cần chứng minh. Hễ
+tồn tại chứng minh thì tất nhiên có một số hữu hạn mã hóa nó. Khó khăn
+nằm ở hai chữ \emph{tính trước}. Ta sẽ gặp một câu mà số học có thể xác
+nhận sự thất bại của phép tìm kiếm đến từng cận cho trước, nhưng nếu
+nhất quán thì lại không thể xác nhận sự thất bại của phép tìm kiếm không
+giới hạn. Sau đó ta sẽ hiểu vì sao không có thuật toán nào cung cấp được
+cận dừng thích hợp cho mọi câu.
+
+Ngay cả khi kiểm tra thành công, ta vẫn gặp một câu hỏi khác. Đúng 12
+giờ, máy tính xác nhận một kỹ thuật viên được phép sử dụng máy chủ. Một
+phút sau, quyền ấy bị thu hồi. Lúc 12 giờ 02, máy tính kiểm tra lại
+chính chứng nhận đó. Bây giờ nó cần kiểm tra phát biểu toán học nào?
+
+Incatasciato và Sánchez Terraf {[}1{]} dùng Lean để hướng dẫn độc giả
+hình thức hóa một kết quả toán học có chiều sâu. Ở đây ta bắt đầu với
+một hạng thức chứng minh chỉ gồm hai tên. Qua đó ta sẽ thấy các giả
+thiết đi vào chứng minh ở đâu và khi nào một thay đổi trạng thái có thể
+khiến một giả thiết không còn đúng.
+
+Chúng tôi dùng số học bậc nhất cổ điển cho lập luận bất toàn. Một
+\emph{câu} là công thức không có biến tự do. Vì vậy, \(x_0=x_0\) là một
+công thức, còn \(0=0\) là một câu. Chúng tôi viết \(T\vdash A\) khi lý
+thuyết \(T\) chứng minh được \(A\), và \(T\nvdash A\) khi không chứng
+minh được. Ký hiệu sau là khẳng định toán học về tất cả các chứng minh
+hữu hạn trong \(T\), chứ không phải báo cáo rằng một lần tìm kiếm cụ thể
+đã hết thời gian.
+
+\section{Tên gọi bằng số và chứng cứ hữu
+hạn}\label{tuxean-gux1ecdi-bux1eb1ng-sux1ed1-vuxe0-chux1ee9ng-cux1ee9-hux1eefu-hux1ea1n}
+
+Gọi \(p_1=2,p_2=3,\ldots\) là các số nguyên tố. Với một dãy hữu hạn các
+số nguyên dương, đặt
+
+\[
+\operatorname{enc}(a_1,\ldots,a_k)=\prod_{i=1}^{k}p_i^{a_i},
+\qquad \operatorname{enc}(\varnothing)=1.
+\]
+
+Tính duy nhất của phân tích ra thừa số nguyên tố cho phép khôi phục từng
+phần tử và độ dài dãy. Điều kiện số mũ dương tại các vị trí nguyên tố
+liên tiếp là thiết yếu. Theo quy ước này, một số chia hết cho năm nhưng
+không chia hết cho ba không thể là mã của một chuỗi. Giải mã cho biết
+chuỗi viết gì. Muốn biết nó đúng hay sai, ta cần thêm một bước khác.
+
+Để minh họa, lần lượt gán các mã \(1,2,3\) cho \(0,=,S\). Ở đây, \(S\)
+là phép kế tiếp, nên \(SS0\) biểu thị số hai. Gán cho dấu ngoặc các mã
+\(4,5\), cho phép cộng và phép nhân các mã \(6,7\), cho các ký hiệu
+logic (kể cả lượng từ) các mã \(8,\ldots,14\), và cho mỗi biến \(x_i\)
+mã \(15+i\). Mỗi biến là một đơn vị ký hiệu. Một ngữ pháp cố định quy
+định dấu phân cách của các biểu thức phức hợp. Những ví dụ ngắn của
+chúng tôi dùng ký hiệu kế tiếp dạng tiền tố, không có dấu ngoặc. Viết
+\(\#A\) để chỉ mã số của biểu thức \(A\), ta được
+
+\[
+\begin{aligned}
+\#(0=0)&=2^1 3^2 5^1=90,\\
+\#(0=S0)&=2^1 3^2 5^3 7^1=15\,750,\\
+\#(S0=S0)&=2^3 3^1 5^2 7^3 11^1=2\,263\,800.
+\end{aligned}
+\]
+
+Hãy đọc ngược ví dụ ở giữa. Phân tích \(15\,750\) theo các số nguyên tố
+liên tiếp cho dãy số mũ \(1,2,3,1\). Đọc bốn ký hiệu tương ứng, ta khôi
+phục \(0=S0\), một câu sai trong các số tự nhiên thông thường. Phép mã
+hóa giữ nguyên cả điều sai ấy.
+
+Cách mã hóa ấy cũng có thể đặt tên cho một dãy công thức. Trong một hệ
+suy diễn đơn giản có tiên đề \(0=0\) và quy tắc
+\(a=b\Rightarrow Sa=Sb\), chứng minh gồm hai dòng \(0=0,\ S0=S0\) có mã
+dãy là
+
+\[
+2^{90}3^{2\,263\,800}.
+\]
+
+Con số rất lớn nhưng hữu hạn. Trong một bản ghi chứng minh đầy đủ hơn,
+ta còn ghi tên quy tắc và số thứ tự của các dòng được dùng làm tiền đề.
+Có thể lưu cả những thông tin ấy bằng các dãy hữu hạn. Bây giờ ta rời hệ
+suy diễn đơn giản này để xác định lý thuyết mà ta sẽ xây dựng câu Gödel.
+
+\subsection{Bộ kiểm tra chứng minh cần kiểm tra những
+gì}\label{bux1ed9-kiux1ec3m-tra-chux1ee9ng-minh-cux1ea7n-kiux1ec3m-tra-nhux1eefng-guxec}
+
+Cố định một lý thuyết cổ điển \(T\) mở rộng số học Peano (PA), có tập
+tiên đề liệt kê được bằng một chương trình. Không cần giả thiết nhất
+quán để định nghĩa bộ kiểm tra chứng minh của nó. Một chứng minh được đề
+xuất gồm các công thức kèm theo những lý do hữu hạn. Đối với một quy tắc
+logic, bộ kiểm tra đối chiếu các công thức được chỉ định và xác minh các
+điều kiện phụ của quy tắc. Đối với một tiên đề do chương trình liệt kê
+cung cấp, bản ghi chứa một vết tính toán hữu hạn cho thấy chương trình
+ấy xuất ra tiên đề đó.
+
+Một chương trình liệt kê có thể chạy mãi mà không sinh ra công thức ta
+chờ đợi. Nhờ có vết tính toán, bộ kiểm tra chỉ cần đối chiếu cấu hình
+ban đầu, từng bước chuyển và đầu ra đã ghi. Tất cả đều nằm trong bản ghi
+hữu hạn. Với cách mã hóa chuẩn, quan hệ
+
+\[
+\operatorname{Proof}_T(p,q)
+\]
+
+là quan hệ đệ quy nguyên thủy. Quan hệ này đúng khi \(p\) mã hóa một
+chứng minh hợp lệ có câu cuối mang mã \(q\). Ta cũng dùng ký hiệu ấy cho
+biểu diễn số học của quan hệ. Định nghĩa vị từ phụ thuộc vào cả hệ suy
+diễn và chương trình liệt kê tiên đề {[}2,3{]}.
+
+Để phát biểu rằng tồn tại chứng minh, ta viết
+
+\[
+\operatorname{Prov}_T(q):=\exists p\,\operatorname{Proof}_T(p,q).
+\]
+
+Việc kiểm tra một giá trị \(p\) được đề xuất có một cận hữu hạn do chính
+giá trị ấy cung cấp. Lượng từ tồn tại không đặt cận cho vị trí có thể
+tìm thấy một \(p\) thành công. Đây là lần thay đổi lượng từ đầu tiên mà
+chúng ta cần ghi nhớ.
+
+\subsection{Một phép tính hữu hạn trở thành số học như thế
+nào}\label{mux1ed9t-phuxe9p-tuxednh-hux1eefu-hux1ea1n-trux1edf-thuxe0nh-sux1ed1-hux1ecdc-nhux1b0-thux1ebf-nuxe0o}
+
+Số học mô tả công việc của bộ kiểm tra bằng cách nào? Một công cụ của
+định lý biểu diễn là quan hệ số dư sơ cấp
+
+\[
+\begin{aligned}
+B(b,c,i,r)\quad:\!\!\Longleftrightarrow\quad&
+r<1+(i+1)c\\
+&{}\land\exists q\le b\,[\,b=q(1+(i+1)c)+r\,].
+\end{aligned}
+\]
+
+Quan hệ này nói rằng \(r\) là số dư khi chia \(b\) cho \(1+(i+1)c\). Để
+lưu dãy \(a_0,\ldots,a_k\), chọn \(c\) là một bội dương của \((k+1)!\)
+lớn hơn mọi phần tử. Các số chia \(1+c,\ldots,1+(k+1)c\) đôi một nguyên
+tố cùng nhau. Một ước nguyên tố chung của các số chia ở hai vị trí
+\(i<j\) sẽ là ước của \((j-i)c\) nhưng không thể là ước của \(c\). Do đó
+nó là ước của \(j-i\). Mà \(j-i\) lại là ước của \(c\), mâu thuẫn. Định
+lý số dư Trung Hoa bảo đảm có một số \(b\) thỏa mãn
+
+\[
+B(b,c,i,a_i)\qquad(0\le i\le k).
+\]
+
+Ta có thể kiểm tra bằng tay một ví dụ nhỏ. Để lưu dãy \(1,2,4\), chọn
+\(c=6\). Ba số chia là \(7,13,19\). Cả ba phép chia đều dùng cùng một số
+bị chia.
+
+\[
+1562=223\cdot7+1=120\cdot13+2=82\cdot19+4.
+\]
+
+Mỗi số dư gấp đôi số đứng trước. Để mô tả một phép tính nhân đôi dài hữu
+hạn tùy ý, ta chỉ cần so sánh từng cặp vị trí kề nhau.
+
+\[\begin{aligned}
+&\operatorname{DoubleSeq}(n,y):=\exists b,c\,[\,\\
+&\qquad B(b,c,0,1)\land B(b,c,n,y)\\
+&\qquad{}\land\forall i<n\ \exists u,v\,(\\
+&\qquad\qquad B(b,c,i,u)\land B(b,c,i+1,v)\land v=u+u)\,].
+\end{aligned}\]
+
+Trong các số tự nhiên chuẩn, công thức đúng khi và chỉ khi \(y=2^n\). Mã
+hóa \(1,2,4,\ldots,2^n\) cho ta sự tồn tại. Quy nạp theo vị trí cho ta
+tính duy nhất của kết quả, dù có nhiều cặp số nguyên lưu được cùng một
+phép tính. Trong công thức chỉ có giá trị ban đầu và quy tắc nhân đôi ở
+mỗi bước.
+
+Ta sẽ dùng hai hệ quả của định lý biểu diễn {[}2,3{]}. Mỗi quan hệ quyết
+định được bằng thuật toán đều có một biểu diễn số học sao cho trên từng
+bộ số cụ thể viết dưới dạng số từ, PA chứng minh được mỗi trường hợp
+đúng và chứng minh được phủ định của mỗi trường hợp sai. Ta chọn biểu
+diễn chuẩn có tính chất ấy cho phép kiểm tra chứng minh. Với mỗi hàm đệ
+quy nguyên thủy \(f\), ta chọn được công thức \(F\) sao cho với mỗi
+\(n\) cố định,
+
+\[
+\mathrm{PA}\vdash
+\forall y\,[\,F(\overline n,y)\leftrightarrow y=\overline{f(n)}\,].
+\]
+
+Ta gọi \(\overline n\) là \emph{số từ} của \(n\), tức biểu thức hình
+thức chỉ số ấy. Chẳng hạn \(\overline0=0\) và \(\overline1=S0\). Câu
+\(0=0\) có mã \(90\), còn \(\overline{90}\) là một hạng thức gồm chín
+mươi dấu kế tiếp rồi đến \(0\). Chính số từ là biểu thức ta có thể chèn
+vào một công thức. Số nguyên cho ta biết cách viết biểu thức ấy. Phép
+tính số dư ở trên minh họa cách ghi lại các phép tính hữu hạn dùng trong
+định lý biểu diễn.
+
+\section{Một câu nói về chứng minh của chính
+nó}\label{mux1ed9t-cuxe2u-nuxf3i-vux1ec1-chux1ee9ng-minh-cux1ee7a-chuxednh-nuxf3}
+
+Định nghĩa \(\operatorname{Sub}(n,k)\) là mã thu được bằng cách thay mọi
+lần xuất hiện tự do của \(x_0\) trong công thức có mã \(n\) bằng
+\(\overline k\). Quy định đầu ra bằng không đối với mã đầu vào không hợp
+lệ. Vì các biểu thức biểu thị số là những hạng thức đóng, chúng không
+thể bị một lượng từ ràng buộc ngoài ý muốn. Phân tích công thức, xác
+định các lần xuất hiện tự do và thực hiện phép thay thế là những thao
+tác đệ quy nguyên thủy theo cách mã hóa đã cố định.
+
+Gọi \(\theta\) là công thức gồm ba ký hiệu \(x_0=x_0\). Mã của nó là
+
+\[
+n:=\#\theta=2^{15}3^2 5^{15}
+=9\,000\,000\,000\,000\,000=9\times10^{15}.
+\]
+
+Thế \emph{giá trị} \(2\) có nghĩa là chèn biểu thức \(SS0\), thu được
+
+\[
+\begin{aligned}
+\operatorname{Sub}(n,2)
+&=\#(SS0=SS0)\\
+&=2^3 3^3 5^1 7^2 11^3 13^3 17^1
+=2\,630\,733\,585\,480.
+\end{aligned}
+\]
+
+Đầu vào thứ hai không phải là \(1080=\#(SS0)\). Nhầm một số với mã của
+biểu thức biểu thị số ấy sẽ làm thay đổi phép thế.
+
+Bây giờ đặt \(d(n)=\operatorname{Sub}(n,n)\), và cho \(D(x,y)\) biểu
+diễn \(d\) với tính chất trên từng biểu thức biểu thị số đã nêu ở Mục 2.
+Lập công thức mẫu một biến
+
+\[
+\delta(x):=\exists y\,[\,D(x,y)\land\neg\operatorname{Prov}_T(y)\,].
+\]
+
+Các biến bị ràng buộc phụ trợ của công thức được chọn khác với
+\(x=x_0\). Thực hiện ba định nghĩa sau theo đúng thứ tự này:
+
+\[
+b=\#\delta,\qquad
+G_T=\delta(\overline b),\qquad
+g=d(b)=\#G_T.
+\]
+
+Không có việc lồng vô hạn một câu vào chính nó. Chúng ta thế một biểu
+thức biểu thị số vào một công thức hữu hạn. Khi đó, tính biểu diễn được
+cho
+
+\[
+\mathrm{PA}\vdash\forall y\,
+[\,D(\overline b,y)\leftrightarrow y=\overline g\,].
+\]
+
+Thay \(D(\overline b,y)\) bằng đẳng thức này trong định nghĩa của
+\(G_T\) thu được tương đương đường chéo
+
+\[
+\mathrm{PA}\vdash G_T\leftrightarrow
+\neg\operatorname{Prov}_T(\overline g).
+\]
+
+Vì \(T\) mở rộng PA, tương đương này cũng chứng minh được trong \(T\).
+Trong câu có số từ của mã \(b\) của công thức mẫu. Từ đầu vào đó, công
+thức \(D\) xác định mã \(g\) của câu đã hoàn chỉnh. Nhờ vậy, tham chiếu
+đến công thức mẫu trở thành một phát biểu về chính câu đang xét {[}4{]}.
+
+\textbf{Định lý 1 (Câu được xây dựng).} Nếu \(T\) là một mở rộng cổ điển
+nhất quán của PA, có tập tiên đề liệt kê được bằng thuật toán, với vị từ
+chứng minh thông thường vừa mô tả, thì \(T\nvdash G_T\). Hơn nữa,
+\(G_T\) đúng trong các số tự nhiên chuẩn.
+
+\emph{Chứng minh.} Nếu \(T\) chứng minh được \(G_T\), một chứng minh hữu
+hạn thực sự sẽ có mã \(m\). Biểu diễn của phép kiểm tra thành công ấy sẽ
+cho
+
+\[
+T\vdash\operatorname{Proof}_T(\overline m,\overline g)
+\quad\Longrightarrow\quad
+T\vdash\operatorname{Prov}_T(\overline g).
+\]
+
+Chứng minh giả định của \(G_T\) cùng tương đương đường chéo cũng sẽ cho
+\(T\vdash\neg\operatorname{Prov}_T(\overline g)\), trái với tính nhất
+quán. Vì vậy, không có số tự nhiên chuẩn nào mã hóa một chứng minh như
+thế. Tương đương đường chéo đã được chứng minh trong PA và đúng trong
+cách diễn giải chuẩn của PA, nên \(G_T\) đúng trong cách diễn giải
+ấy.~\(\square\)
+
+Lập luận dùng tính nhất quán của \(T\) và cách diễn giải chuẩn của PA.
+Ta không cần giả sử mọi định lý của \(T\) đều đúng. Muốn loại trừ cả
+chứng minh của \(\neg G_T\), một điều kiện đủ là tính đúng đắn đối với
+các câu \(\Sigma_1\). Điều kiện này loại trừ những khẳng định tồn tại
+sai về các phép tính hữu hạn. Từ chứng minh của \(\neg G_T\) ta sẽ suy
+ra chính một khẳng định sai như thế, rằng có chứng minh của \(G_T\).
+Bằng cách xây dựng một câu khác, Rosser chứng minh được rằng chỉ cần giả
+thiết nhất quán là đủ để cả câu ấy và phủ định của nó đều không chứng
+minh được trong hệ {[}5{]}.
+
+\subsection{Từng cận hữu hạn đều kiểm tra
+được}\label{tux1eebng-cux1eadn-hux1eefu-hux1ea1n-ux111ux1ec1u-kiux1ec3m-tra-ux111ux1b0ux1ee3c}
+
+Trở lại chương trình ở đầu bài. Đặt
+
+\[
+H(z):=\forall p\le z\ \neg\operatorname{Proof}_T(p,\overline g).
+\]
+
+Với mỗi số tự nhiên chuẩn \(N\), Định lý 1 cho biết tất cả các phép kiểm
+tra đến \(N\) đều thất bại. Nhờ tính biểu diễn được của các trường hợp
+sai, PA chứng minh được từng lần thất bại. PA còn chứng minh được mọi số
+không vượt quá \(\overline N\) đều bằng một trong các số từ
+\(\overline0,\overline1,\ldots,\overline N\). Ghép hữu hạn trường hợp ấy
+lại, ta được khẳng định bên trái dưới đây.
+
+\[
+\mathrm{PA}\vdash H(\overline N)
+\quad\text{với từng }N,\qquad
+T\nvdash\forall z\,H(z).
+\]
+
+Vì sao lại có vế thứ hai? Câu mang lượng từ phổ quát khẳng định không số
+nào mã hóa chứng minh của \(G_T\). Theo tương đương đường chéo, từ đó
+suy ra chính \(G_T\). Cụm từ ``với từng \(N\) cố định'' nằm trong lời ta
+mô tả một họ chứng minh. Khi đưa lượng từ sang bên kia dấu suy dẫn, ta
+đòi hỏi một chứng minh duy nhất cho phát biểu phổ quát.
+
+Liệu một chương trình có thể nhận mã câu \(q\) và tính ra một cận
+\(b(q)\) sao cho hễ câu có chứng minh thì có ít nhất một mã chứng minh
+không vượt quá cận ấy? Với \(T\) nhất quán như trên, không tồn tại hàm
+tính được xác định khắp nơi như vậy, dù cho phép cận tăng nhanh đến đâu.
+
+Ta cần một lập luận đường chéo thứ hai, vì giới hạn của chứng minh bên
+trong \(T\) chưa đủ để loại trừ một thuật toán bên ngoài. Tìm đến
+\(b(q)\) sẽ quyết định được câu có phải là định lý của \(T\) hay không.
+Cho thuật toán bác bỏ mã sai cú pháp và gọi \(R\) là biểu diễn của phép
+thử ấy. Ta chỉ cần PA xác nhận từng kết quả cụ thể. Không cần PA chứng
+minh thuật toán luôn dừng. Lặp lại cách dựng \(\delta\), thay
+\(\operatorname{Prov}_T\) bằng \(R\). Ta được câu \(J\) có mã \(j\) sao
+cho
+
+\[
+\mathrm{PA}\vdash J\leftrightarrow\neg R(\overline j).
+\]
+
+Nếu thuật toán trả lời có thì \(T\) chứng minh được \(J\) và PA chứng
+minh được \(R(\overline j)\), trái với tính nhất quán. Nếu nó trả lời
+không thì PA chứng minh được \(\neg R(\overline j)\), do đó chứng minh
+được \(J\), trái với câu trả lời. Dùng lại phép dựng điểm bất động, ta
+thu được kết quả kinh điển về tính không quyết định được {[}2, Section
+4.4{]}. Ta có thể giới hạn thời gian tìm kiếm, nhưng chỉ riêng việc hết
+giờ không thể quyết định đúng mọi trường hợp.
+
+\subsection{Định lý thứ hai bổ sung điều
+gì}\label{ux111ux1ecbnh-luxfd-thux1ee9-hai-bux1ed5-sung-ux111iux1ec1u-guxec}
+
+Dùng \(\bot\) để viết tắt \(0=S0\), và viết
+
+\[
+\Box A:=\operatorname{Prov}_T(\overline{\#A}),
+\qquad
+\operatorname{Con}(T):=\neg\Box\bot.
+\]
+
+Ký hiệu hình vuông là toán tử biểu thị khả năng chứng minh. Với vị từ
+thông thường, các điều kiện Hilbert--Bernays--Löb là
+
+\[
+\begin{aligned}
+T\vdash A&\quad\Longrightarrow\quad T\vdash\Box A,\\
+T&\vdash\Box(A\to B)\to(\Box A\to\Box B),\\
+T&\vdash\Box A\to\Box\Box A.
+\end{aligned}
+\]
+
+Điều kiện thứ nhất đưa một chứng minh bất kỳ đã cho vào bên trong lý
+thuyết. Điều kiện thứ hai hình thức hóa thao tác kết hợp các chứng minh
+bằng quy tắc modus ponens. Điều kiện thứ ba hình thức hóa việc kiểm tra
+một chứng minh đủ để thu được một chứng minh rằng có chứng minh ấy. Hai
+điều kiện sau là những phát biểu thống nhất \emph{bên trong} lý thuyết,
+không chỉ là khẳng định rằng từ bên ngoài chúng ta kiểm tra được từng
+bản ghi cụ thể. Việc xác minh chuẩn các điều kiện này là một phần bổ
+sung của lập luận số học hóa {[}2, Section 4.7{]}.
+
+Hệ quả là như sau. Từ \(G_T\to\neg\Box G_T\), hai điều kiện đầu cho
+\(\Box G_T\to\Box\neg\Box G_T\). Điều kiện thứ ba cho
+\(\Box G_T\to\Box\Box G_T\). Với câu \(A\) bất kỳ, áp dụng hai điều kiện
+đầu cho định lý logic \(A\to(\neg A\to\bot)\), rồi dùng điều kiện thứ
+hai thêm một lần. Ta được \(T\vdash\Box A\to(\Box\neg A\to\Box\bot)\).
+Thế \(A=\Box G_T\) và kết hợp với hai mệnh đề kéo theo trên, ta có
+
+\[
+T\vdash\Box G_T\to\Box\bot.
+\]
+
+Dùng phép phản đảo và tương đương đường chéo, ta được
+\(T\vdash\operatorname{Con}(T)\to G_T\). Vì vậy, nếu một \(T\) nhất quán
+chứng minh được phát biểu nhất quán chuẩn của chính nó, thì nó sẽ chứng
+minh được \(G_T\), trái với Định lý 1.
+
+Các điều kiện giới hạn phạm vi là một phần của kết quả. Một lý thuyết
+mạnh hơn có thể chứng minh tính nhất quán của một lý thuyết yếu hơn. Một
+bản triển khai có thể được kiểm tra bằng một bản triển khai khác. Không
+hoạt động nào trong hai hoạt động ấy bị loại trừ bởi một định lý về câu
+nhất quán nội tại của một lý thuyết đã xác định.
+
+\section{Chứng minh được cung cấp cho
+Lean}\label{chux1ee9ng-minh-ux111ux1b0ux1ee3c-cung-cux1ea5p-cho-lean}
+
+Bây giờ trở lại với một chứng minh cụ thể được đề xuất. Lean dùng lý
+thuyết kiểu phụ thuộc, khác với cách trình bày PA theo logic bậc nhất ở
+trên. Trong Lean, một mệnh đề là một kiểu thuộc Prop và một chứng minh
+là một hạng thức có kiểu ấy. Một phép kéo theo là một hàm nhận chứng
+minh của tiền đề và trả về chứng minh của kết luận {[}6{]}.
+
+Chẳng hạn, dưới đây là một chứng minh đầy đủ của quy tắc modus ponens.
+Mũi tên ASCII là cú pháp Lean cho phép kéo theo.
+
+\begin{CodeBlock}
+theorem modusPonens (P Q : Prop)
+    (hP : P) (hPQ : P -> Q) : Q :=
+  hPQ hP
+\end{CodeBlock}
+
+Ở đây hP có kiểu P, còn hPQ là hàm biến chứng minh của P thành chứng
+minh của Q. Áp dụng hPQ cho hP, ta thu được một hạng thức có kiểu Q.
+
+Các chiến thuật tự động (\emph{tactic}) và công cụ AI có thể tìm những
+hạng thức chứng minh lớn hơn nhiều. Bộ xử lý cú pháp cấp cao của Lean
+(\emph{elaborator}) làm rõ các chi tiết ngầm định. Sau đó hạt nhân kiểm
+tra hạng thức thu được có đúng kiểu đã công bố hay không {[}7{]}. Một
+chiến thuật tìm kiếm sai có thể làm tốn thời gian hoặc sinh ra hạng thức
+bị bác bỏ. Độ tin cậy của bước kiểm tra phụ thuộc vào hạt nhân, môi
+trường thực thi và các tiên đề được chấp nhận.
+
+Việc chấp nhận cũng phải được hiểu cùng với các giả thiết của nó. Lệnh
+
+\begin{CodeBlock}
+#print axioms modusPonens
+\end{CodeBlock}
+
+cho biết chứng minh này không phụ thuộc tiên đề nào. Vậy hai giả thiết
+đã đi đâu? Khi cố định \(P,Q\), định lý có kiểu \(P\to(P\to Q)\to Q\).
+Hai giả thiết là hai đối số. Muốn dùng định lý này để suy ra \(Q\), ta
+vẫn phải cung cấp đủ cả hai.
+
+Nếu điền \emph{sorry} vào chỗ còn thiếu của một chứng minh, báo cáo sẽ
+liệt kê \emph{sorryAx}. Đưa kết luận mong muốn vào làm tiên đề cũng thay
+đổi điều ta đã chứng minh được. Vì thế người đọc cần xét cả kiểu của
+định lý lẫn những tiên đề mà chứng minh phụ thuộc vào {[}7{]}.
+
+Không điều nào trong số này đòi hỏi một thủ tục quyết định mọi chân lý
+số học. Khi đã cố định một nền tảng nhất quán, hữu hiệu và có đủ số học,
+tính bất toàn vẫn áp dụng cho nền tảng ấy. Một chứng minh được cung cấp
+có thể vượt qua bộ kiểm tra, dù một câu đúng khác không có chứng minh
+trong nền tảng đó. Bác bỏ một ứng viên, hoặc cạn tài nguyên, không xác
+lập được phủ định hay tính không chứng minh được của kết luận mà ứng
+viên ấy đề xuất.
+
+Còn một bước chuyển ngôn ngữ cần kiểm tra. Chứng minh của một phát biểu
+hình thức xác lập phát biểu ấy dưới các tiền đề của nó. Nó không xác lập
+rằng cách hình thức hóa đã diễn đạt đúng khẳng định bằng ngôn ngữ tự
+nhiên mà chúng ta muốn nói. Một bộ sinh được phép làm yếu tiêu chí chấp
+nhận của chính nó có thể giải một bài toán dễ hơn trong khi yêu cầu ban
+đầu vẫn chưa được đáp ứng. Vì vậy, phát biểu cần kiểm tra phải là một
+phần của đặc tả được cố định độc lập.
+
+\section{Khi nào mọi câu trả lời đều có thể được chứng
+nhận?}\label{khi-nuxe0o-mux1ecdi-cuxe2u-trux1ea3-lux1eddi-ux111ux1ec1u-cuxf3-thux1ec3-ux111ux1b0ux1ee3c-chux1ee9ng-nhux1eadn}
+
+Gọi \(D\) là miền đầu vào, \(A\) là tập câu trả lời và \(C(x,a)\) là
+điều kiện đúng đã công bố. Giả sử một bộ kiểm tra \(V\) luôn kết thúc,
+kiểm tra một chứng nhận hữu hạn \(\pi\) và thỏa mãn
+
+\[
+\forall x\in D\ \forall a\in A\ \forall\pi,\qquad
+V(x,a,\pi)=\mathrm{accept}\ \Longrightarrow\ C(x,a).
+\]
+
+Nếu chỉ công bố câu trả lời được chấp nhận, phép kéo theo trên đúng cho
+mọi câu được công bố, bất kể AI đề xuất ứng viên bằng cách nào. Muốn xét
+cả tỷ lệ trả lời, ta cần xác định chính xác bộ kiểm tra nhìn thấy gì.
+
+\textbf{Bổ đề (Chứng nhận cho cả hai câu trả lời).} Gọi \(X\) là tập
+tình huống, \(o:X\to O\) là ánh xạ quan sát toàn ánh lên tập chuỗi hữu
+hạn có thể quyết định được tư cách thành viên, và \(y:X\to\{0,1\}\) là
+câu trả lời cần có. Tồn tại bộ kiểm tra \(V\) tính được, luôn dừng trên
+đầu vào gồm quan sát, một bit và một chuỗi nhị phân hữu hạn, thỏa mãn
+
+\[
+\forall x\in X\ \forall a\in\{0,1\},\qquad
+(\exists\pi\ V(o(x),a,\pi)=1)\ \longleftrightarrow\ a=y(x)
+\]
+
+khi và chỉ khi \(y=f\circ o\) với một hàm tính được \(f:O\to\{0,1\}\)
+xác định trên toàn miền.
+
+\emph{Chứng minh.} Vế trái của tương đương chỉ phụ thuộc vào \(x\) qua
+\(o(x)\). Do đó quan sát giống nhau phải có cùng câu trả lời. Với một
+quan sát đã cho, liệt kê các chuỗi theo độ dài tăng dần, cùng độ dài thì
+theo thứ tự từ điển. Với mỗi chuỗi, chạy bộ kiểm tra cho cả hai bit. Mỗi
+lần kiểm tra đều dừng. Chiều từ phải sang trái bảo đảm có lần thành
+công, chiều thuận bảo đảm bit nhận được là đúng. Đó là thuật toán tính
+\(f\). Ngược lại, hãy tính \(f\) và chỉ chấp nhận giá trị ấy với chứng
+nhận rỗng.~\(\square\)
+
+\textbf{Hệ quả.} Với lý thuyết nhất quán ở Mục 3, không có bộ kiểm tra
+như thế cho cả hai câu trả lời của câu hỏi ``Câu này có phải là định lý
+của \(T\) không?'' Lấy toàn bộ mã câu làm quan sát. Hàm cần tính chính
+là thủ tục quyết định đã bị loại trừ ở Mục 3. Chứng minh của câu xác
+nhận câu trả lời có. Do tính nhất quán, chứng minh của phủ định đủ để
+xác nhận câu trả lời không, nhưng một câu độc lập không có cả hai loại
+chứng minh ấy. Bổ đề còn loại trừ mọi cách khác dùng chứng nhận hữu hạn
+để bao quát toàn bộ câu trả lời không.
+
+Trong mô hình hữu hạn có bảng trạng thái đã biết, ta có thể lập bảng tra
+nếu nhãn không đổi trên từng lớp quan sát. Mục 6 đếm những trường hợp
+còn trả lời được khi điều kiện ấy thất bại. Trước hết ta cần xác định
+trạng thái ở thời điểm quyết định có hiệu lực.
+
+\subsection{Quyền có thể bị thu
+hồi}\label{quyux1ec1n-cuxf3-thux1ec3-bux1ecb-thu-hux1ed3i}
+
+Đối với một hành động, sự tương ứng với thế giới thực có thể thay đổi
+trong khoảng từ lúc kiểm tra đến lúc sử dụng. Xét một chủ thể cố định
+yêu cầu thực hiện một thao tác đặc quyền cố định trên máy chủ công
+nghiệp. Viết trạng thái chính sách dưới dạng
+
+\[
+P=(v,a,r,c),\qquad
+v\in\mathbb N,\quad a,r,c\in\{0,1\}.
+\]
+
+Ở đây, \(v\) là phiên bản chính sách, \(a\) biểu thị phê duyệt, \(r\)
+biểu thị thu hồi, còn \(c\) cho biết thao tác có nằm trong phạm vi cho
+phép hay không. Quyền hiện tại là \(A(P)=a\land\neg r\land c\). Một
+trạng thái hệ thống là \((t,P)\), với \(t\in\mathbb N\) là số phút đã
+trôi qua kể từ 12 giờ. Thu hồi quyền thay \(P\) bằng \((v+1,a,1,c)\).
+Phê duyệt lại theo đúng thẩm quyền thay nó bằng \((v+1,1,0,c)\). Các sự
+kiện này có thứ tự xác định.
+
+Một phép kiểm tra tại thời điểm \(t_0\) phát hành phiếu cấp quyền
+\(C_0=(v_0,e,b_0)\), chứa phiên bản đã kiểm tra, thời điểm hết hạn \(e\)
+mà từ đó phiếu không còn hiệu lực, và kết quả lưu đệm
+\(b_0=A(P_{t_0})\). Phiếu được giữ cố định sau khi phát hành và gắn với
+chủ thể cùng thao tác đó. Một cổng kiểm soát dựa vào kết quả trước đó
+tính
+
+\[
+L(t,C_0)=b_0\land(t<e).
+\]
+
+Chuỗi sự kiện sau làm quy tắc này thất bại mà không khiến phép kiểm tra
+trước đó trở thành sai.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3400}}@{}}
+\caption{Một phép kiểm tra đúng được áp dụng sau khi trạng thái chính
+sách đã thay đổi.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sự kiện
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Thời gian
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Chính sách \((v,a,r,c)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phiếu cố định
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kết quả
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sự kiện
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Thời gian
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Chính sách \((v,a,r,c)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phiếu cố định
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kết quả
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Phát hành & 0 & \((0,1,0,1)\) & \((0,4,1)\) & Kiểm tra thành công \\
+Thu hồi & 1 & \((1,1,1,1)\) & Không đổi & Quyền bị rút lại \\
+Thử sử dụng & 2 & \((1,1,1,1)\) & Không đổi & Cổng dùng kết quả lưu đệm
+chấp nhận \\
+\end{longtable}
+
+Tại thời điểm thực thi, thay vào đó hãy yêu cầu
+
+\[
+E(t,P,C_0)
+=b_0\land(v_0=v)\land(t<e)\land a\land\neg r\land c.
+\]
+
+Đọc phép hội từ phải sang trái, ta thấy thao tác phải nằm trong phạm vi
+cho phép, chưa bị thu hồi quyền và đã được phê duyệt. Phiếu phải còn hạn
+và mang phiên bản hiện hành. Gọi năm điều này là
+\emph{CurrentAtExecution}. Mỗi điều đều cần thiết. Khi có thêm kết quả
+phê duyệt đã lưu, cả năm hợp lại là đủ, với mọi thời điểm và phiên bản
+là số tự nhiên.
+
+Dưới đây là hạng thức chứng minh trong tệp Lean. Đối số t trong đoạn mã
+là phiếu. Thời gian nằm trong trạng thái s.
+
+\begin{CodeBlock}
+theorem executionGate_sound (s : State) (t : Ticket)
+    (h : executionGate s t = true) :
+    CurrentAtExecution s t :=
+  ((executionGate_exact s t).mp h).2
+\end{CodeBlock}
+
+Phép .mp áp dụng chiều thuận của một tương đương cho giả thiết h. Kết
+quả là một cặp gồm phê duyệt đã lưu và năm điều kiện hiện hành. Phép .2
+ở cuối lấy thành phần thứ hai của cặp. Ta vừa dùng quy tắc modus ponens
+ở Mục 4 rồi lấy một thành phần của phép hội.
+
+Lean 4.38.0-rc2 đã chấp nhận tương đương trên, mệnh đề kéo theo trong
+đoạn mã và ba bổ đề về từ chối khi sai phiên bản, hết hạn hoặc thu hồi
+quyền. Tiên đề duy nhất mà các kết quả này phụ thuộc vào là
+\emph{propext}, theo đó hai mệnh đề tương đương logic thì bằng nhau. Ba
+kiểm tra cụ thể về chuỗi sự kiện, phê duyệt lại và hết hạn đều không cần
+tiên đề.
+
+Mô hình thực thi là một dãy sự kiện có thứ tự. Sự kiện sử dụng đọc trạng
+thái ngay trước nó và ghi nhận cấp quyền ngay trong cùng sự kiện khi và
+chỉ khi \(E=1\). Đây là giả thiết nguyên tử. Nếu tách thành hai sự kiện,
+thứ tự đọc, thu hồi, cấp quyền cho phép sự kiện cuối dùng kết quả đúng
+về một trạng thái đã cũ. Mệnh đề Lean vẫn đúng với trạng thái truyền
+vào. Mệnh đề ấy không xác nhận việc triển khai có bảo đảm thứ tự sự kiện
+này hay không.
+
+Mô hình giả sử phiếu xác thực, lịch sử duy nhất có thẩm quyền, đồng hồ
+chung và mọi thao tác đặc quyền đều đi qua cổng {[}8,9{]}. Hai bản sao
+tự gán cùng số phiên bản cho hai chính sách khác nhau có thể làm phép so
+sánh phiên bản mất tác dụng. Khi triển khai cần sắp thứ tự thống nhất
+cho các cập nhật hoặc phát hiện các lịch sử không tương thích và hoãn
+thao tác.
+
+Giả sử quyền được cấp lại lúc 3 theo phiên bản 2. Các cờ hiện hành đều
+cho phép thao tác trở lại và phiếu cũ vẫn còn hạn. Vì sao còn kiểm tra
+phiên bản? Chính sách yêu cầu phiếu mới sau mỗi thay đổi làm mất hiệu
+lực của phiếu cũ. So sánh phiên bản chỉ bảo đảm được điều đó nếu mỗi
+thay đổi như thế đều tăng số phiên bản và không dùng lại số cũ. Nếu lưu
+phiên bản bằng số nguyên có độ dài cố định, phải xử lý nguy cơ tràn số.
+
+\subsection{Một cận đơn giản cho độ trễ thu hồi
+quyền}\label{mux1ed9t-cux1eadn-ux111ux1a1n-giux1ea3n-cho-ux111ux1ed9-trux1ec5-thu-hux1ed3i-quyux1ec1n}
+
+Định lý xét một bản chụp trạng thái từ nguồn có thẩm quyền. Một nút sao
+chép dùng bản chụp cũ chỉ có được khẳng định về trạng thái cũ ấy. Tuy
+nhiên, với những giả thiết bổ sung, vẫn có thể rút ra một kết luận định
+lượng có giới hạn.
+
+Xét riêng tình huống quyền bị thu hồi từ thời điểm \(\tau\) ở nguồn có
+thẩm quyền và không được cấp lại. Mỗi bản sao phải áp dụng cập nhật
+trước mọi quyết định ở thời điểm \(\tau+\Delta\) hoặc muộn hơn và không
+quay về trạng thái cũ. Đồng hồ chạy chính xác. Phiếu đã cấp tại
+\(i\le\tau\) hết hạn tại \(e\le i+L\). Sau khi thu hồi, không thể dùng
+phê duyệt cũ để cấp hoặc gia hạn phiếu. Mọi thao tác đặc quyền mới đều
+đi qua cổng. Khi đó, mọi lần chấp nhận dựa trên trạng thái cũ tại
+\(t\ge\tau\) đều phải thỏa mãn
+
+\[
+t<\min\{\tau+\Delta,e\}
+\le\tau+\min\{\Delta,L\}.
+\]
+
+Thật vậy, cập nhật chặn mọi lần dùng từ \(\tau+\Delta\), hạn phiếu chặn
+từ \(e\), và \(e\le i+L\le\tau+L\). Với đồng hồ chung chạy theo nhịp
+nguyên, số nhịp còn có thể chấp nhận phiếu cũ không vượt quá
+
+\[
+\max\{0,\min\{\Delta,e-\tau\}\}.
+\]
+
+Phép trừ ở đây thực hiện trên số nguyên. Ta đếm nhịp, không đếm yêu cầu.
+Không có nhịp nào nếu \(\Delta=0\) hoặc \(e\le\tau\), đặc biệt khi
+\(L=0\). Với \(\tau=1,\Delta=5,e=4\), chỉ còn các nhịp 1, 2 và 3. Sự
+kiện thu hồi và lần dùng sau đó có thể cùng nhịp. Nếu đồng hồ cục bộ
+chậm tối đa \(s\) nhịp, thay \(e\) trong công thức đếm bằng \(e+s\), giữ
+hạn cập nhật theo giờ chuẩn. Phiên đã mở cần quy tắc riêng.
+
+\subsection{Từ một bước đến mọi
+bước}\label{tux1eeb-mux1ed9t-bux1b0ux1edbc-ux111ux1ebfn-mux1ecdi-bux1b0ux1edbc}
+
+Với một hệ thống được kiểm soát tổng quát, gọi \(I(s)\) là bất biến cần
+bảo đảm và \(F(s,a)\) là tập các trạng thái kế tiếp có thể xảy ra thuộc
+phạm vi mô hình của hệ thống. Giả sử \(I(s_0)\), và giả sử
+
+\[
+I(s)\land\operatorname{Admit}(s,a)
+\ \Longrightarrow\
+\forall s'\in F(s,a),\ I(s').
+\]
+
+Nếu mọi phép chuyển thực tế đều dẫn đến một trong những trạng thái kế
+tiếp thuộc phạm vi ấy thông qua một hành động đã được chấp nhận, thì quy
+nạp cho \(I(s_t)\) tại mọi bước hữu hạn của mọi quá trình thực thi thuộc
+phạm vi xét. Mô hình phải bao gồm các phép chuyển của môi trường mà
+khẳng định áp dụng. Một cổng chỉ quan sát một phần trạng thái phải xác
+lập sự bảo toàn đối với mọi trạng thái tương thích, hoặc thu thập thêm
+bằng chứng.
+
+Lập luận quy nạp cho phép AI đưa ra cả những đề xuất sai. Điều cốt yếu
+là mọi hành động phải qua cổng và mô hình phải bao quát mọi phép chuyển
+liên quan. Cơ chế bảo vệ bằng bộ lọc hành động, gọi là shielding, cũng
+dùng sự tách biệt này giữa mục tiêu học tập và việc thực thi một tính
+chất an toàn đã nêu {[}10{]}. Nếu không có hành động nào được chấp nhận,
+phương án dự phòng cần có lập luận riêng để bảo đảm tính đúng đắn. Một
+quá trình vật lý có thể trở nên mất an toàn ngay khi bộ điều khiển đang
+chờ.
+
+Sửa đổi chính sách cũng cần được kiểm tra. Nếu \(I\) là một yêu cầu cố
+định cần bảo vệ và phiên bản \(j\) thay thế quy tắc chấp nhận, thì mệnh
+đề kéo theo về sự bảo toàn phải đúng với quy tắc mới trước khi quy tắc
+ấy được kích hoạt. Nhãn phiên bản ngăn việc dùng quyền đã lỗi thời. Ta
+vẫn phải chứng minh chính sách mới bảo toàn \(I\).
+
+\section{Từ những gì quan sát được, ta có thể quyết định điều
+gì?}\label{tux1eeb-nhux1eefng-guxec-quan-suxe1t-ux111ux1b0ux1ee3c-ta-cuxf3-thux1ec3-quyux1ebft-ux111ux1ecbnh-ux111iux1ec1u-guxec}
+
+Lúc 12 giờ 02, hãy xét hai diễn biến có thể xảy ra. Trong trường hợp thứ
+nhất, quyền được duy trì. Trong trường hợp thứ hai, quyền đã bị thu hồi
+như ở Bảng 1. Đồng hồ và phiếu giống hệt nhau trong cả hai trường hợp.
+Mọi quy tắc tất định chỉ thấy hai đầu vào này đều phải trả lời giống
+nhau. Chính sách thực thi lại đòi hỏi hai câu trả lời trái ngược. Trở
+ngại này xuất hiện ngay với hai trạng thái, chẳng cần đến số học hay sự
+tự quy chiếu.
+
+\subsection{Có thể trả lời đúng bao nhiêu trường
+hợp?}\label{cuxf3-thux1ec3-trux1ea3-lux1eddi-ux111uxfang-bao-nhiuxeau-trux1b0ux1eddng-hux1ee3p}
+
+Xét sáu trạng thái đồng xác suất. Hệ thống chỉ thấy một chữ cái. Hai chữ
+số sau mỗi chữ cái là quyết định cần đưa ra trong hai trạng thái tương
+ứng. Quy ước \(1\) là cấp quyền, \(0\) là từ chối.
+
+\[
+A:\ (1,1),\qquad B:\ (1,0),\qquad C:\ (0,0).
+\]
+
+Cặp ở giữa biểu thị hai diễn biến vừa xét. Nếu buộc phải quyết định, ta
+chỉ có thể đúng tối đa năm trong sáu trường hợp. Nếu mọi câu trả lời đưa
+ra đều phải đúng, hệ thống buộc phải hoãn cả hai trường hợp trong \(B\).
+Nó có thể trả lời bốn trong sáu trường hợp. Từ chối là một quyết định.
+Hoãn nghĩa là câu hỏi vẫn còn bỏ ngỏ.
+
+Ta có thể tính hai tỷ lệ này trong trường hợp tổng quát. Chia một không
+gian hữu hạn khác rỗng gồm \(m\) trạng thái đồng xác suất thành các lớp
+\(U\) có cùng quan sát. Gọi \(n_0(U)\) và \(n_1(U)\) lần lượt là số
+trạng thái cần từ chối và cần cấp quyền. Một lớp là \emph{thuần nhất}
+nếu mọi trạng thái trong lớp đều đòi hỏi cùng một quyết định. Gọi
+\(\mathcal P\) là tập hợp các lớp thuần nhất.
+
+\textbf{Mệnh đề 2 (Hai cận đạt được).} Trong các quy tắc chỉ dùng thông
+tin quan sát, độ chính xác lớn nhất khi luôn phải trả lời và tỷ lệ trả
+lời lớn nhất khi không được phép sai lần lượt bằng
+
+\[
+A_{\max}=\frac{1}{m}\sum_U\max\{n_0(U),n_1(U)\},
+\qquad
+\gamma_0=\frac{1}{m}\sum_{U\in\mathcal P}|U|.
+\]
+
+\emph{Chứng minh.} Trong mỗi lớp, quy tắc luôn trả lời phải chọn một
+nhãn. Chọn nhãn chiếm đa số sẽ đạt số đếm lớn hơn, còn khi hòa có thể
+chọn nhãn nào cũng được. Trong một lớp hỗn hợp, chọn nhãn nào cũng sai ở
+ít nhất một trạng thái, nên quy tắc không được phép sai phải hoãn quyết
+định. Trong mỗi lớp thuần nhất, ta có thể trả lời bằng nhãn chung. Các
+lớp được xử lý riêng rẽ. Một quy tắc ngẫu nhiên phải dùng cùng phân phối
+lựa chọn cho mọi trạng thái trong lớp. Trung bình có trọng số không thể
+vượt số đếm lớn nhất, và nếu trả lời với xác suất dương trong một lớp
+hỗn hợp thì xác suất sai cũng dương.~\(\square\)
+
+Để liên hệ với phân loại có chọn lọc {[}11{]}, gọi \(D\) là biến cố quy
+tắc đưa ra quyết định và \(W\) là biến cố quyết định sai. Tỷ lệ trả lời
+và tỷ lệ sai trong những lần trả lời là
+
+\[
+\gamma=\Pr(D),\qquad R_{\mathrm{sel}}=\frac{\Pr(W\cap D)}{\Pr(D)}\quad(\gamma>0).
+\]
+
+Nếu hoãn cả sáu trường hợp, mẫu số bằng không. Nếu chỉ hoãn lớp \(B\) và
+trả lời đúng ở hai lớp còn lại, tỷ lệ trả lời là \(2/3\) và tỷ lệ sai có
+điều kiện bằng không. Theo thuật ngữ của Pawlak {[}12{]}, hợp các lớp
+thuần nhất trong Mệnh đề 2 chính là hợp của hai xấp xỉ dưới tương ứng
+với hai tập quyết định.
+
+Bổ đề ở Mục 5 cho ta cách diễn giải cận thứ hai bằng chứng nhận. Giới
+hạn miền vào hợp các lớp thuần nhất, ta có thể chứng nhận mọi câu trả
+lời bằng bảng tra hữu hạn. Trong lớp hỗn hợp, chứng nhận được chấp nhận
+ở trạng thái này cũng vượt qua cùng phép thử ở trạng thái kia. Tính đúng
+đắn loại trừ cả hai câu trả lời trên lớp đó. Ở đây chứng nhận là đề xuất
+tùy ý. Một phép đo mới đáng tin cậy làm thay đổi chính ánh xạ quan sát.
+
+Trong \(B\) chỉ có hai khả năng, quyền được duy trì liên tục hoặc bị thu
+hồi đúng một lần như ở Bảng 1. Một bit thông tin đã xác thực về tình
+trạng thu hồi hiện tại tách cặp này thành hai lớp đơn. Cả hai cận đều
+trở thành \(6/6\). Mã đi kèm liệt kê đủ \(3^3=27\) quy tắc trước khi
+tách và \(3^4=81\) quy tắc sau khi tách, với ba lựa chọn là cấp quyền,
+từ chối và hoãn.
+
+Bây giờ xét hai diễn biến ở cùng thời điểm \(t=3\). Trong trường hợp thứ
+nhất, quyền được duy trì liên tục. Trong trường hợp thứ hai, quyền đã bị
+thu hồi rồi cấp lại. Cả hai bit thu hồi đều bằng \(0\), nhưng phiếu cũ
+chỉ được chấp nhận trong trường hợp thứ nhất. Số phiên bản phân biệt hai
+trường hợp. Thông tin từng đủ trong mô hình ban đầu nay không còn đủ
+trong mô hình mở rộng.
+
+Trở lại sáu trạng thái ban đầu. Giả sử hoãn một lần tốn một đơn vị và
+truy vấn bit thu hồi đã xác thực ngay lúc thực thi tốn \(k\) đơn vị.
+Quyết định đúng không tốn phí và không được phép quyết định sai. Ta đã
+biết phải làm gì trong hai lớp \(A\) và \(C\). Khi gặp lớp \(B\), với
+xác suất \(2/6\), ta buộc phải truy vấn hoặc hoãn. Chi phí kỳ vọng thấp
+nhất trên mỗi yêu cầu là
+
+\[
+\frac{1}{3}\min\{1,k\},\qquad k\ge0.
+\]
+
+Bây giờ giả sử truy vấn vẫn tốn \(k\) khi trễ. Trong lớp \(B\), với xác
+suất có điều kiện \(q\), kết quả về kịp và còn hiệu lực lúc thực thi.
+Nếu không, ta phải hoãn với chi phí một đơn vị. Khi chỉ được truy vấn
+tối đa một lần, chi phí kỳ vọng của việc truy vấn trong \(B\) là
+\(k+1-q\). Chi phí tối ưu trên mỗi yêu cầu và tỷ lệ trả lời khi truy vấn
+ở \(B\) là
+
+\[
+C^*=\frac{1}{3}\min\{1,k+1-q\},\qquad
+\gamma_{\mathrm{query}}=\frac{2}{3}+\frac{q}{3}.
+\]
+
+Truy vấn rẻ hơn hẳn khi và chỉ khi \(k<q\). Với \(k=0.3,q=0.8\), chi phí
+là \(1/6\) trên mỗi yêu cầu và tỷ lệ trả lời là \(14/15\). Bản ghi xác
+thực chỉ mô tả quá khứ không được tính là thành công. Các tham số dùng
+để minh họa, chưa được đo trên hệ thống thật.
+
+\subsection{Một chuỗi lần kiểm tra thành công cho ta biết
+gì?}\label{mux1ed9t-chuux1ed7i-lux1ea7n-kiux1ec3m-tra-thuxe0nh-cuxf4ng-cho-ta-biux1ebft-guxec}
+
+Trong ví dụ sáu trạng thái, ta biết toàn bộ quần thể. Bây giờ, giả sử ta
+chỉ có mẫu \(n\) yêu cầu từ một quần thể cố định, với hệ thống và chính
+sách tham chiếu giữ nguyên. Gọi \(p\) là xác suất cấp quyền trái phép
+trên mỗi yêu cầu. Ta đang tính một loại sai sót trên \emph{tất cả} các
+yêu cầu. Giả sử các biến chỉ báo lỗi là các biến Bernoulli độc lập cùng
+tham số \(p\). Nếu \(X\) là số lỗi, ta có
+
+\[
+\Pr_p(X=0)=(1-p)^n.
+\]
+
+Với \(n\) hữu hạn và \(0<p<1\), vẫn có thể không quan sát thấy lỗi nào.
+Ấn định trước \(n\ge1\) và chọn mức tin cậy \(1-\alpha\), trong đó
+\(0<\alpha<1\). Khi quan sát được 0 lỗi, giải phương trình
+\((1-p_U)^n=\alpha\) cho ta cận trên tin cậy chính xác một phía
+Clopper--Pearson {[}13{]}
+
+\[
+p_U=1-\alpha^{1/n}.
+\]
+
+Tại \(n=200\) và \(\alpha=0.05\), cận này xấp xỉ \(0.014867\). Để cận
+trong trường hợp không quan sát thấy lỗi tối đa bằng \(0.01\), cỡ mẫu
+nhỏ nhất được ấn định trước là
+
+\[
+\left\lceil\frac{\log(0.05)}{\log(0.99)}\right\rceil=299.
+\]
+
+Với 298 quan sát, cận xấp xỉ \(0.010002\). Với 299 quan sát, cận giảm
+còn \(0.009969\). Mức tin cậy mô tả tỷ lệ bao phủ của thủ tục khi lặp
+lại việc lấy mẫu. Nó không gán xác suất hậu nghiệm cho một \(p\) cố
+định.
+
+Giả sử mỗi phiên có một biến lỗi Bernoulli độc lập cùng tham số và mọi
+yêu cầu trong phiên lặp lại giá trị ấy. Khi đó 300 yêu cầu thuộc 30
+phiên chỉ cho 30 phép thử độc lập. Nếu không thấy lỗi, cận trên 95\% của
+tham số chung xấp xỉ \(0.0950\). Nếu kích thước phiên khác nhau, đại
+lượng tính trên từng yêu cầu cũng có thể thay đổi. Yêu cầu thích nghi,
+thay đổi chính sách và dịch chuyển phân phối đòi hỏi lập luận lấy mẫu
+mới. Cận thống kê không chứng nhận được phép kéo theo phổ quát ở Mục 5.
+
+Với tổn thất cố định \(c_F\) cho mỗi lần cấp sai, cận tương ứng của tổn
+thất kỳ vọng trên mỗi yêu cầu là \(c_Fp_U\). Cổng từ chối tất cả có tổn
+thất loại này bằng không. Cần tính thêm chi phí từ chối công việc hợp lệ
+và chi phí hoãn.
+
+\subsection{Câu hỏi đặt ra tại cổng kiểm
+soát}\label{cuxe2u-hux1ecfi-ux111ux1eb7t-ra-tux1ea1i-cux1ed5ng-kiux1ec3m-souxe1t}
+
+Mô hình có thể đề xuất lúc cần truy vấn. Người có thẩm quyền quy định
+chứng cứ nào còn hiệu lực. Người xét duyệt chỉ thấy \(B\) cũng chịu cùng
+giới hạn toán học như máy. Muốn ra quyết định mà giữ nguyên đặc tả,
+người xét duyệt phải có thêm chứng cứ phân biệt hai diễn biến.
+
+AI có thể vừa trả lời đúng vừa luôn chịu kiểm soát không? Một bộ kiểm
+tra đúng đắn có thể bảo đảm mọi câu trả lời được công bố đều đúng theo
+đặc tả. Để bảo đảm an toàn, cần xác lập bất biến ban đầu và chứng minh
+mọi phép chuyển đều bảo toàn nó, kể cả các chuyển biến của môi trường.
+Mô hình phải bao quát mọi diễn biến thực tế có liên quan. Việc trả lời
+\emph{mọi} yêu cầu còn tùy bài toán. Với sáu trạng thái, một bit mới là
+đủ. Với bài toán nhận biết định lý của \(T\), ngay cả mã hóa không mất
+thông tin cũng không đem lại thủ tục quyết định.
+
+Lúc 12 giờ, chương trình đã loại một triệu ứng viên. Lúc 12 giờ 02,
+phiếu còn hạn nhưng quyền đã bị thu hồi. Đến 12 giờ 04, riêng đồng hồ đã
+đủ để chặn phiếu. Hạn tìm kiếm chỉ giới hạn công sức ta bỏ ra. Thời điểm
+hết hạn là một phần của chính quy tắc cần kiểm tra.
+
+\section*{Mã nguồn và khả năng tái
+lập}\label{muxe3-nguux1ed3n-vuxe0-khux1ea3-nux103ng-tuxe1i-lux1eadp}
+\addcontentsline{toc}{section}{Mã nguồn và khả năng tái lập}
+
+Tài liệu kèm theo chứa đầy đủ định nghĩa Lean của State, Ticket,
+CurrentAtExecution và hai cổng cùng biên bản kiểm tra Lean 4.38.0-rc2.
+Hai đoạn chứng minh trên là trích đoạn. Python liệt kê quy tắc trên sáu
+trạng thái và kiểm tra ví dụ thời gian, chi phí. Các kiểm tra hữu hạn
+này bổ trợ chứng minh trên giấy và không mô phỏng máy chủ đang vận hành.
+
+
+\begingroup\small
+\begin{thebibliography}{99}
+
+\bibitem{r1} Incatasciato GL, Sánchez Terraf P. Chain bounding, the leanest proof of
+Zorn's lemma, and an illustration of computerized proof formalization.
+American Mathematical Monthly. 2026;133(1):55--66.
+
+\bibitem{r2} Avigad J. Computability and incompleteness. Lecture notes. Pittsburgh:
+Carnegie Mellon University; 2007 Jan 9. Sections 4.3--4.7. Available
+from:
+\url{https://www.andrew.cmu.edu/user/avigad/Teaching/candi_notes.pdf}
+
+\bibitem{r3} Marks A. Computability theory. Lecture notes. Berkeley: University of
+California, Berkeley; 2024 Feb 25. Sections 11--13. Available from:
+\url{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf}
+
+\bibitem{r4} Gödel K. Über formal unentscheidbare Sätze der Principia Mathematica und
+verwandter Systeme I. Monatshefte für Mathematik und Physik.
+1931;38:173--198. \href{https://doi.org/10.1007/BF01700692}{\nolinkurl{doi:10.1007/BF01700692}}.
+
+\bibitem{r5} Rosser B. Extensions of some theorems of Gödel and Church. Journal of
+Symbolic Logic. 1936;1(3):87--91. \href{https://doi.org/10.2307/2269028}{\nolinkurl{doi:10.2307/2269028}}.
+
+\bibitem{r6} Avigad J, de Moura L, Kong S, Ullrich S. Theorem proving in Lean 4
+{[}Internet{]}. With contributions from the Lean community; {[}cited
+2026 Dec 29{]}. Sections 3 and 12. Available from:
+\url{https://lean-lang.org/theorem_proving_in_lean4/}
+
+\bibitem{r7} The Lean Developers. The Lean language reference {[}Internet{]}. Version
+4.38.0-rc2; {[}cited 2026 Dec 29{]}. Sections 2, 8, and Validating a
+Lean Proof. Available from:
+\url{https://lean-lang.org/doc/reference/4.38.0-rc2/}
+
+\bibitem{r8} National Institute of Standards and Technology. Security and privacy
+controls for information systems and organizations. Gaithersburg (MD):
+NIST; 2020. Special Publication 800-53 Rev.~5. Control AC-25, Reference
+Monitor. \href{https://doi.org/10.6028/NIST.SP.800-53r5}{\nolinkurl{doi:10.6028/NIST.SP.800-53r5}}.
+
+\bibitem{r9} Rose S, Borchert O, Mitchell S, Connelly S. Zero trust architecture.
+Gaithersburg (MD): NIST; 2020. Special Publication 800-207. Section 3.
+\href{https://doi.org/10.6028/NIST.SP.800-207}{\nolinkurl{doi:10.6028/NIST.SP.800-207}}.
+
+\bibitem{r10} Alshiekh M, Bloem R, Ehlers R, Könighofer B, Niekum S, Topcu U. Safe
+reinforcement learning via shielding. Proceedings of the AAAI Conference
+on Artificial Intelligence. 2018;32(1):2669--2678.
+\href{https://doi.org/10.1609/aaai.v32i1.11797}{\nolinkurl{doi:10.1609/aaai.v32i1.11797}}.
+
+\bibitem{r11} Geifman Y, El-Yaniv R. Selective classification for deep neural
+networks. Advances in Neural Information Processing Systems. 2017;30.
+Available from:
+\url{https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}
+
+\bibitem{r12} Pawlak Z. Rough sets. International Journal of Computer \& Information
+Sciences. 1982;11(5):341--356. \href{https://doi.org/10.1007/BF01001956}{\nolinkurl{doi:10.1007/BF01001956}}.
+
+\bibitem{r13} Clopper CJ, Pearson ES. The use of confidence or fiducial limits
+illustrated in the case of the binomial. Biometrika.
+1934;26(4):404--413. \href{https://doi.org/10.1093/biomet/26.4.404}{\nolinkurl{doi:10.1093/biomet/26.4.404}}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,1057 @@
+% Compile twice with XeLaTeX
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24.5mm,bottom=24mm,headheight=15pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{color}
+\usepackage{fancyvrb}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{xurl}
+\definecolor{ink}{rgb}{0.065,0.154,0.25}
+\definecolor{teal}{rgb}{0.015,0.33,0.36}
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=teal]{hyperref}
+\setmainfont{Liberation Serif}[Ligatures=TeX]
+\setsansfont{Liberation Sans}[Scale=MatchLowercase]
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase,Ligatures=NoCommon]
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\Box\mdlgwhtsquare\let\square\mdlgwhtsquare}
+\DefineVerbatimEnvironment{CodeBlock}{Verbatim}{fontsize=\small,samepage=true,frame=leftline,framesep=7pt,rulecolor=\color{teal},xleftmargin=11pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{14pt}
+\widowpenalty=5000
+\clubpenalty=5000
+\hyphenation{Gödel Lean NIST}
+\linespread{1.03}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex plus -.5ex minus -.2ex}{1.1ex plus .1ex}{\normalfont\fontsize{15.6}{18.8}\selectfont\bfseries\color{ink}\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.3ex minus -.2ex}{.86ex plus .1ex}{\normalfont\fontsize{12.5}{15.3}\selectfont\bfseries\color{ink}\raggedright}}
+\newcommand{\runningline}[2]{\vbox{\hbox to\textwidth{\footnotesize\sffamily\color{teal}#1\hfil #2}\vskip5pt\color{teal}\hrule height.5pt}}
+\def\ps@preprint{\def\@oddhead{\runningline{Kim Phuc Tran}{Gödel, Lean, and AI}}\def\@oddfoot{\footnotesize\sffamily\color{ink}Preprint\hfil\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\def\ps@opening{\ps@preprint\def\@oddhead{\runningline{\textbf{PREPRINT}}{29 December 2026}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{preprint}
+\hypersetup{pdftitle={What a Proof Checker Can Promise: Gödel, Lean, and AI},pdfauthor={Kim Phuc Tran}}
+
+\renewcommand{\refname}{References}
+\begin{document}
+\thispagestyle{opening}
+\begingroup\raggedright
+{\color{ink}\bfseries\fontsize{24}{27}\selectfont What a Proof Checker Can Promise:\par}
+\vspace{2pt}
+{\color{teal}\fontsize{18}{21}\selectfont Gödel, Lean, and AI\par}
+\vspace{11pt}
+{\bfseries\fontsize{13.4}{15.3}\selectfont Kim Phuc Tran\textsuperscript{1,2}\par}
+\vspace{4pt}
+\fontsize{9.5}{11.6}\selectfont
+\hangindent=1.5em\noindent\makebox[1.5em][l]{\textsuperscript{1}}Univ. Lille, ENSAIT, ULR 2461 -- GEMTEX -- Génie et Matériaux Textiles, F-59000 Lille, France\par
+\hangindent=1.5em\noindent\makebox[1.5em][l]{\textsuperscript{2}}International Chair in Data Science and Explainable Artificial Intelligence, International Research Institute for Artificial Intelligence and Digital Transformation (IAD), Dong A University, 33 Xo Viet Nghe Tinh Street, Da Nang, Vietnam\par
+\vspace{3pt}
+\noindent\href{mailto:kim-phuc.tran@ensait.fr}{kim-phuc.tran@ensait.fr}\qquad
+\href{https://orcid.org/0000-0002-6005-1497}{ORCID 0000-0002-6005-1497}\par
+\endgroup
+\vspace{11pt}
+\begingroup\small
+\noindent\textbf{Abstract.} What would it take to certify an answer to every question? We show that
+a binary decision admits a sound and complete system of finite
+certificates precisely when the answer is a computable function of the
+observation. Two examples isolate the two requirements. For theoremhood
+in a consistent, effectively axiomatized extension of Peano arithmetic,
+even a lossless description of the sentence cannot make both answers
+certifiable. A Gödel sentence and a second use of its diagonal
+construction explain why. For a revocable access ticket, the obstacle
+can arise with only two histories. A short Lean proof verifies the gate
+on a given state. Counting the histories compatible with an observation
+then gives sharp bounds on the coverage of an AI system that must never
+give a wrong answer.\par
+\medskip
+
+
+\noindent\textbf{Keywords:} Gödel incompleteness; arithmetization; proof checking; Lean; \mbox{artificial intelligence}\par\smallskip
+
+\noindent\textbf{2020 Mathematics Subject Classification:} 03F40; 03B35; 68T01\par
+
+\endgroup
+\vspace{4pt}{\color{teal}\hrule height.5pt}
+
+\section{How far should we search?}\label{how-far-should-we-search}
+
+Imagine that a program examines the integers in order. At integer \(p\)
+it asks whether \(p\) encodes a proof of a particular sentence. It stops
+at the first successful check. If it has just rejected its millionth
+candidate at noon, what should its designer do next?
+
+One might try to compute a stopping point from the sentence itself. If a
+proof exists, surely some finite integer encodes it. The difficulty lies
+in the word \emph{compute}. We will meet a sentence for which arithmetic
+can certify failure up to any specified bound but, assuming consistency,
+cannot certify failure of the unbounded search. Then we will see why no
+algorithm can provide suitable stopping points for all sentences.
+
+A second puzzle awaits us when the checker succeeds. At noon a computer
+verifies that a technician may use a server. A minute later the
+authorization is withdrawn. At two minutes past noon the computer checks
+the same certificate again. Which mathematical statement should it be
+checking now?
+
+Incatasciato and Sánchez Terraf {[}1{]} use Lean to guide readers
+through a formalization of substantial mathematics. Here we start with a
+proof term only two words long. Its two names will help us locate
+exactly where assumptions enter a proof and where a change of state can
+make an assumption obsolete.
+
+We use classical first-order arithmetic for the incompleteness argument.
+A \emph{sentence} is a formula with no free variables. Thus \(x_0=x_0\)
+is a formula, whereas \(0=0\) is a sentence. We write \(T\vdash A\) when
+the theory \(T\) proves \(A\), and \(T\nvdash A\) when it does not. The
+latter is a mathematical claim about all finite \(T\)-proofs, not a
+report that a particular search has timed out.
+
+\section{Numerical names and finite
+witnesses}\label{numerical-names-and-finite-witnesses}
+
+Let \(p_1=2,p_2=3,\ldots\) be the primes. For a finite sequence of
+positive integers, put
+
+\[
+\operatorname{enc}(a_1,\ldots,a_k)=\prod_{i=1}^{k}p_i^{a_i},
+\qquad \operatorname{enc}(\varnothing)=1.
+\]
+
+Unique factorization recovers every entry and the length. Requiring
+positive exponents at consecutive prime positions matters. A number
+divisible by five but not by three cannot encode a string under this
+convention. Decoding a string tells us what it says. It leaves its truth
+open.
+
+For illustration, assign the codes \(1,2,3\) to \(0,=,S\), respectively.
+Here \(S\) is successor, so \(SS0\) names two. Give parentheses codes
+\(4,5\), addition and multiplication \(6,7\), logical symbols (including
+quantifiers) \(8,\ldots,14\), and each variable \(x_i\) the code
+\(15+i\). Each variable is one token. A fixed grammar supplies the
+punctuation of compound expressions. Our short examples use prefix
+successor notation without parentheses. Writing \(\#A\) for the
+numerical code of an expression \(A\), we obtain
+
+\[
+\begin{aligned}
+\#(0=0)&=2^1 3^2 5^1=90,\\
+\#(0=S0)&=2^1 3^2 5^3 7^1=15\,750,\\
+\#(S0=S0)&=2^3 3^1 5^2 7^3 11^1=2\,263\,800.
+\end{aligned}
+\]
+
+Try reading the middle example backwards. Dividing \(15\,750\)
+successively by the available primes gives exponents \(1,2,3,1\).
+Reading the four tokens recovers \(0=S0\), a false sentence in the
+ordinary natural numbers. The coding has preserved even the error.
+
+The same encoding can name a sequence of formulas. In a toy calculus
+with axiom \(0=0\) and rule \(a=b\Rightarrow Sa=Sb\), the two-line proof
+\(0=0,\ S0=S0\) has sequence code
+
+\[
+2^{90}3^{2\,263\,800}.
+\]
+
+The number is enormous, but finite. A realistic proof record also
+includes rule labels and the indices of earlier premises. These too can
+be stored in finite sequences. We now leave this toy calculus and
+specify the theory for which we will construct a Gödel sentence.
+
+\subsection{What a proof checker has to
+check}\label{what-a-proof-checker-has-to-check}
+
+Fix a classical theory \(T\) extending Peano arithmetic (PA), whose
+axioms can be enumerated by a program. No consistency assumption is
+needed to define its proof checker. A candidate proof consists of
+formulas with finite justifications. For a logical rule, the checker
+compares the indicated formulas and verifies the rule's side conditions.
+For an axiom supplied by the enumerator, the record includes a finite
+computation trace showing that the enumerator outputs that axiom.
+
+An enumerator may run forever without producing a particular formula.
+Requiring a trace saves the checker from waiting. It examines the
+initial configuration, each transition and the reported output, all
+within the supplied record. With standard encodings, the relation
+
+\[
+\operatorname{Proof}_T(p,q)
+\]
+
+is primitive recursive. It holds when \(p\) codes an accepted proof
+whose last sentence has code \(q\). We also use this notation for its
+arithmetic representation. Both the calculus and the axiom enumerator
+enter the definition of the predicate {[}2,3{]}.
+
+To assert that a proof exists, we write
+
+\[
+\operatorname{Prov}_T(q):=\exists p\,\operatorname{Proof}_T(p,q).
+\]
+
+Checking a proposed value of \(p\) has a finite bound supplied by that
+value. The existential quantifier places no bound on where a successful
+\(p\) might be found. This is the first change of quantifier that we
+will need to remember.
+
+\subsection{How a finite computation becomes
+arithmetic}\label{how-a-finite-computation-becomes-arithmetic}
+
+How can arithmetic describe what the checker does? One device used in
+the representation theorem is the elementary remainder relation
+
+\[
+\begin{aligned}
+B(b,c,i,r)\quad:\!\!\Longleftrightarrow\quad&
+r<1+(i+1)c\\
+&{}\land\exists q\le b\,[\,b=q(1+(i+1)c)+r\,].
+\end{aligned}
+\]
+
+It says that \(r\) is the remainder of \(b\) on division by
+\(1+(i+1)c\). To store \(a_0,\ldots,a_k\), choose a positive multiple
+\(c\) of \((k+1)!\) larger than every entry. The divisors
+\(1+c,\ldots,1+(k+1)c\) are pairwise coprime. A prime common to divisors
+at positions \(i<j\) would divide \((j-i)c\) but could not divide \(c\).
+It would then divide \(j-i\), which itself divides \(c\), a
+contradiction. The Chinese remainder theorem supplies a single \(b\)
+with
+
+\[
+B(b,c,i,a_i)\qquad(0\le i\le k).
+\]
+
+Here is a witness small enough to check by hand. To store \(1,2,4\),
+take \(c=6\). The three divisors are \(7,13,19\), and a single integer
+stores all three values.
+
+\[
+1562=223\cdot7+1=120\cdot13+2=82\cdot19+4.
+\]
+
+The remainders double at each step. We can describe a doubling
+computation of any finite length by asking only about neighboring
+positions.
+
+\[\begin{aligned}
+&\operatorname{DoubleSeq}(n,y):=\exists b,c\,[\,\\
+&\qquad B(b,c,0,1)\land B(b,c,n,y)\\
+&\qquad{}\land\forall i<n\ \exists u,v\,(\\
+&\qquad\qquad B(b,c,i,u)\land B(b,c,i+1,v)\land v=u+u)\,].
+\end{aligned}\]
+
+In the standard natural numbers, this formula holds exactly when
+\(y=2^n\). Coding \(1,2,4,\ldots,2^n\) gives existence. Induction on the
+stored positions gives uniqueness of the output, even though many
+different pairs of integers can store the same computation. Only the
+initial value and the local doubling rule appear in the formula.
+
+For the next argument we use two consequences of the representation
+theorem {[}2,3{]}. Every decidable relation has an arithmetic
+representation for which PA proves each true instance on numeral inputs
+and proves the negation of each false instance. We choose the usual such
+representation of the proof check. For a primitive-recursive function
+\(f\), we can choose a formula \(F\) such that, for every fixed \(n\),
+
+\[
+\mathrm{PA}\vdash
+\forall y\,[\,F(\overline n,y)\leftrightarrow y=\overline{f(n)}\,].
+\]
+
+Here \(\overline n\) is the \emph{numeral} naming \(n\), so
+\(\overline0=0\) and \(\overline1=S0\). For example, \(0=0\) has code
+\(90\), whereas \(\overline{90}\) is a term with ninety successor signs
+followed by \(0\). The numeral is a piece of syntax that can go into a
+formula. The integer tells us how to write it. The remainder calculation
+illustrates how to record the finite computations used in the
+representation theorem.
+
+\section{A sentence about its own
+proof}\label{a-sentence-about-its-own-proof}
+
+Define \(\operatorname{Sub}(n,k)\) as the code obtained by replacing
+every free occurrence of \(x_0\) in the formula coded by \(n\) with
+\(\overline k\). Give invalid input codes the output zero. Since
+numerals are closed terms, they cannot be captured by a quantifier.
+Parsing the formula, identifying free occurrences, and performing the
+replacement are primitive-recursive operations under the fixed encoding.
+
+Let \(\theta\) be the three-token formula \(x_0=x_0\). Its code is
+
+\[
+n:=\#\theta=2^{15}3^2 5^{15}
+=9\,000\,000\,000\,000\,000=9\times10^{15}.
+\]
+
+Substituting the \emph{value} \(2\) inserts the numeral \(SS0\), giving
+
+\[
+\begin{aligned}
+\operatorname{Sub}(n,2)
+&=\#(SS0=SS0)\\
+&=2^3 3^3 5^1 7^2 11^3 13^3 17^1
+=2\,630\,733\,585\,480.
+\end{aligned}
+\]
+
+The second input is not \(1080=\#(SS0)\). Confusing a number with the
+code of its numeral would change the substitution.
+
+Now put \(d(n)=\operatorname{Sub}(n,n)\), and let \(D(x,y)\) represent
+\(d\) with the numeralwise property in Section 2. Form the one-variable
+template
+
+\[
+\delta(x):=\exists y\,[\,D(x,y)\land\neg\operatorname{Prov}_T(y)\,].
+\]
+
+Its auxiliary bound variables are chosen distinct from \(x=x_0\). Make
+the following three definitions, in this order:
+
+\[
+b=\#\delta,\qquad
+G_T=\delta(\overline b),\qquad
+g=d(b)=\#G_T.
+\]
+
+There is no infinite nesting of a sentence inside itself. We substitute
+one numeral into one finite formula. Representability then gives
+
+\[
+\mathrm{PA}\vdash\forall y\,
+[\,D(\overline b,y)\leftrightarrow y=\overline g\,].
+\]
+
+Replacing \(D(\overline b,y)\) by this equality in the definition of
+\(G_T\) yields the diagonal equivalence
+
+\[
+\mathrm{PA}\vdash G_T\leftrightarrow
+\neg\operatorname{Prov}_T(\overline g).
+\]
+
+The equivalence therefore holds in \(T\) as well. The sentence contains
+the numeral for the template's code \(b\). The formula \(D\) computes
+the code \(g\) of the finished sentence from that input. This is how a
+reference to the template becomes a statement about the sentence itself
+{[}4{]}.
+
+\textbf{Theorem 1 (The constructed sentence).} If \(T\) is a consistent,
+computably enumerable classical extension of PA, with the conventional
+proof predicate just described, then \(T\nvdash G_T\). Moreover, \(G_T\)
+is true in the standard natural numbers.
+
+\emph{Proof.} If \(T\) proved \(G_T\), some actual finite proof would
+have a code \(m\). Representation of its successful check would give
+
+\[
+T\vdash\operatorname{Proof}_T(\overline m,\overline g)
+\quad\Longrightarrow\quad
+T\vdash\operatorname{Prov}_T(\overline g).
+\]
+
+The assumed proof of \(G_T\) and the diagonal equivalence would also
+give \(T\vdash\neg\operatorname{Prov}_T(\overline g)\), contradicting
+consistency. Thus no standard natural number codes such a proof. The
+diagonal equivalence was already proved in PA and is true in its
+standard interpretation, so \(G_T\) is true there.~\(\square\)
+
+We used consistency of \(T\) and the standard interpretation of PA. We
+did not assume every theorem of \(T\) true. To rule out a proof of
+\(\neg G_T\) as well, it suffices to assume \(\Sigma_1\)-soundness. This
+condition excludes false existential claims about finite computations. A
+proof of \(\neg G_T\) would give just such a claim, namely that a proof
+of \(G_T\) exists. Rosser's modification obtains a different sentence
+unprovable in both directions from consistency alone {[}5{]}.
+
+\subsection{Every cutoff works
+separately}\label{every-cutoff-works-separately}
+
+Return to the search that opened the article. Write
+
+\[
+H(z):=\forall p\le z\ \neg\operatorname{Proof}_T(p,\overline g).
+\]
+
+For each standard natural number \(N\), Theorem 1 tells us that all the
+checks through \(N\) fail. PA can prove each failure by the negative
+half of representation. PA can also prove that any number at most
+\(\overline N\) equals one of \(0,\ldots,\overline N\). Combining those
+cases gives the left statement below.
+
+\[
+\mathrm{PA}\vdash H(\overline N)
+\quad\text{for each fixed }N,\qquad
+T\nvdash\forall z\,H(z).
+\]
+
+Why the second assertion? The universal sentence says that no number
+codes a proof of \(G_T\). By the diagonal equivalence it would give
+\(G_T\) itself. The phrase ``for each fixed \(N\)'' occurs in our
+description of a family of proofs. Moving the quantifier across the
+turnstile would ask for a single proof of their universal closure.
+
+Could a program nevertheless compute, from any sentence code \(q\), a
+bound \(b(q)\) guaranteed to include some proof code whenever a proof
+exists? For consistent \(T\) as above, even a fantastically fast-growing
+total computable bound is impossible.
+
+We need a second diagonal argument, since a limitation on proofs inside
+\(T\) by itself says little about an outside algorithm. Searching
+through \(b(q)\) would decide theoremhood. Have the algorithm reject
+malformed codes and let \(R\) represent its yes/no test. We need PA to
+verify each particular output. We need no proof in PA that the algorithm
+always halts. Repeat the construction of \(\delta\) with \(R\) in place
+of \(\operatorname{Prov}_T\). We obtain a sentence \(J\) of code \(j\)
+with
+
+\[
+\mathrm{PA}\vdash J\leftrightarrow\neg R(\overline j).
+\]
+
+If the decision is yes, then \(T\) proves \(J\) and PA proves
+\(R(\overline j)\), contradicting consistency. If it is no, PA proves
+\(\neg R(\overline j)\) and hence \(J\), contradicting the decision.
+This second use of the fixed-point construction gives the classical
+undecidability result {[}2, Section 4.4{]}. A deadline can limit a
+search, but its expiry alone cannot settle every instance.
+
+\subsection{What the second theorem
+adds}\label{what-the-second-theorem-adds}
+
+Let \(\bot\) abbreviate \(0=S0\), and write
+
+\[
+\Box A:=\operatorname{Prov}_T(\overline{\#A}),
+\qquad
+\operatorname{Con}(T):=\neg\Box\bot.
+\]
+
+The square is a provability operator. For the conventional predicate,
+the Hilbert--Bernays--Löb conditions are
+
+\[
+\begin{aligned}
+T\vdash A&\quad\Longrightarrow\quad T\vdash\Box A,\\
+T&\vdash\Box(A\to B)\to(\Box A\to\Box B),\\
+T&\vdash\Box A\to\Box\Box A.
+\end{aligned}
+\]
+
+The first condition internalizes any given proof. The second formalizes
+the operation of combining proofs by modus ponens. The third formalizes
+the checking of a proof well enough to obtain a proof that a proof
+exists. The last two are uniform statements \emph{inside} the theory,
+not merely assertions that we can check each particular record
+externally. Their standard verification is a further part of the
+arithmetization argument {[}2, Section 4.7{]}.
+
+Here is the payoff. From \(G_T\to\neg\Box G_T\), the first two
+conditions give \(\Box G_T\to\Box\neg\Box G_T\). The third gives
+\(\Box G_T\to\Box\Box G_T\). For any sentence \(A\), apply the first two
+conditions to the logical theorem \(A\to(\neg A\to\bot)\), then use the
+second once more. This gives
+\(T\vdash\Box A\to(\Box\neg A\to\Box\bot)\). Taking \(A=\Box G_T\)
+combines the two implications above to give
+
+\[
+T\vdash\Box G_T\to\Box\bot.
+\]
+
+Contraposition and the diagonal equivalence give
+\(T\vdash\operatorname{Con}(T)\to G_T\). If a consistent \(T\) proved
+its standard consistency statement, it would therefore prove \(G_T\),
+contradicting Theorem 1.
+
+The qualifications are part of the result. A stronger theory can prove
+consistency of a weaker one. An implementation can be checked by another
+implementation. Neither activity is excluded by a theorem about a
+specified theory's internal consistency sentence.
+
+\section{The proof supplied to Lean}\label{the-proof-supplied-to-lean}
+
+Return now to a particular candidate proof. Lean uses dependent type
+theory, rather than the first-order presentation of PA above. In Lean, a
+proposition is a type in Prop and a proof is a term of that type. An
+implication is a function taking a proof of its premise to a proof of
+its conclusion {[}6{]}.
+
+For example, the following is a complete proof of modus ponens. The
+ASCII arrow is Lean syntax for implication.
+
+\begin{CodeBlock}
+theorem modusPonens (P Q : Prop)
+    (hP : P) (hPQ : P -> Q) : Q :=
+  hPQ hP
+\end{CodeBlock}
+
+Here hP has type P and hPQ maps proofs of P to proofs of Q. Applying hPQ
+to hP produces a term of type Q.
+
+Tactics and AI tools can search for much larger proof terms. Lean's
+elaborator resolves implicit details. Its kernel then checks the
+resulting core term against the declared type {[}7{]}. A mistake in a
+search tactic may waste time or produce a rejected term. The reliability
+of the check rests on the kernel, its environment and the axioms it
+accepts.
+
+Acceptance must also be read with its assumptions. The command
+
+\begin{CodeBlock}
+#print axioms modusPonens
+\end{CodeBlock}
+
+reports no axioms here. Where did the assumptions go? With \(P,Q\)
+fixed, the theorem has type \(P\to(P\to Q)\to Q\). Its premises are
+arguments. Anyone who wants a proof of \(Q\) from this theorem must
+still supply both.
+
+By contrast, a declaration filled with Lean's placeholder \emph{sorry}
+depends on \emph{sorryAx}. Adding the desired conclusion as an axiom
+also changes what has been established. A reader should inspect both the
+type of the theorem and the dependencies of its proof {[}7{]}.
+
+None of this requires a decision procedure for all arithmetic truth.
+Once a consistent, effective foundation with sufficient arithmetic is
+fixed, incompleteness still applies to it. A supplied proof may pass its
+checker even though some other true sentence has no proof in that
+foundation. Rejecting a candidate, or running out of resources,
+establishes neither the negation nor unprovability of its proposed
+conclusion.
+
+There is one more translation to inspect. A proof of a formal statement
+establishes that statement under its premises. It does not establish
+that the formalization expresses the intended natural-language claim. A
+generator allowed to weaken its own acceptance criterion can solve an
+easier problem while leaving the original requirement unmet. The
+statement to be checked must therefore be part of the independently
+fixed specification.
+
+\section{When can every answer be
+certified?}\label{when-can-every-answer-be-certified}
+
+Let \(D\) be a domain of inputs, \(A\) a set of answers, and \(C(x,a)\)
+the declared correctness condition. Suppose a terminating verifier \(V\)
+checks a finite certificate \(\pi\) and satisfies
+
+\[
+\forall x\in D\ \forall a\in A\ \forall\pi,\qquad
+V(x,a,\pi)=\mathrm{accept}\ \Longrightarrow\ C(x,a).
+\]
+
+Release only accepted answers and the implication carries over to every
+release, regardless of how an AI proposes its candidates. To ask about
+coverage as well, we need to specify exactly what the verifier sees.
+
+\textbf{Lemma (Certificates for both answers).} Let \(X\) be a set of
+situations, \(o:X\to O\) an observation map onto a decidable set of
+finite strings, and \(y:X\to\{0,1\}\) the required answer. A total
+computable verifier \(V\) on observations, bits and finite binary
+strings can satisfy
+
+\[
+\forall x\in X\ \forall a\in\{0,1\},\qquad
+(\exists\pi\ V(o(x),a,\pi)=1)\ \longleftrightarrow\ a=y(x)
+\]
+
+if and only if \(y=f\circ o\) for a total computable \(f:O\to\{0,1\}\).
+
+\emph{Proof.} The left side of the equivalence depends on \(x\) only
+through \(o(x)\). Hence equal observations must have equal answers.
+Given an observation, enumerate strings in order of length, breaking
+ties lexicographically. For each string run the verifier on both bits.
+Each check terminates. Some check succeeds by the reverse implication
+and its bit is correct by the forward implication. This computes \(f\).
+Conversely, compute \(f\) and accept just its value with the empty
+certificate.~\(\square\)
+
+\textbf{Corollary.} For the consistent theory of Section 3, no such
+verifier covers both answers to ``Is this sentence a theorem of \(T\)?''
+Take the observation to be the entire sentence code. The required
+function is precisely the decision procedure ruled out in Section 3.
+Proofs certify yes. A proof of the negation can certify no by
+consistency, but an independent sentence has neither kind of proof. The
+lemma rules out even a different, exhaustive scheme of finite
+certificates for no.
+
+In a finite model with a known table of states, computability is
+automatic once the answer is constant on each observation class. Section
+6 counts how many states remain answerable if that condition fails.
+First we need to say what a state is at the instant a decision takes
+effect.
+
+\subsection{A permission that can be
+withdrawn}\label{a-permission-that-can-be-withdrawn}
+
+For an action, the correspondence with the world may change between
+checking and use. Consider one fixed principal requesting one fixed
+privileged operation on an industrial server. Write a policy state as
+
+\[
+P=(v,a,r,c),\qquad
+v\in\mathbb N,\quad a,r,c\in\{0,1\}.
+\]
+
+Here \(v\) is a policy version, \(a\) approval, \(r\) revocation, and
+\(c\) whether the operation is in scope. Current permission is
+\(A(P)=a\land\neg r\land c\). A system state is \((t,P)\), where
+\(t\in\mathbb N\) counts minutes from noon. Revocation replaces \(P\) by
+\((v+1,a,1,c)\). Authorized reapproval replaces it by \((v+1,1,0,c)\).
+These are ordered events.
+
+A check at time \(t_0\) issues a ticket \(C_0=(v_0,e,b_0)\), containing
+the checked version, an exclusive expiry time \(e\), and the cached
+result \(b_0=A(P_{t_0})\). The ticket is fixed after issue and is bound
+to the principal and operation. A gate that relies on the earlier result
+evaluates
+
+\[
+L(t,C_0)=b_0\land(t<e).
+\]
+
+The following trace defeats this rule without invalidating the earlier
+check.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3400}}@{}}
+\caption{A correct check applied after its policy state has
+changed.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Event
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Policy \((v,a,r,c)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fixed ticket
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Event
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Policy \((v,a,r,c)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fixed ticket
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Issue & 0 & \((0,1,0,1)\) & \((0,4,1)\) & Check succeeds \\
+Revoke & 1 & \((1,1,1,1)\) & Unchanged & Permission withdrawn \\
+Attempt use & 2 & \((1,1,1,1)\) & Unchanged & Cached gate admits \\
+\end{longtable}
+
+At execution, require instead
+
+\[
+E(t,P,C_0)
+=b_0\land(v_0=v)\land(t<e)\land a\land\neg r\land c.
+\]
+
+Read the conjunction from right to left. The action must be in scope,
+unrevoked and approved. The ticket must be unexpired and carry the
+current version. Call these five facts \emph{CurrentAtExecution}. Each
+is necessary. Together with a positive cached result they are
+sufficient, at every natural-number time and version.
+
+Here is the proof term in the Lean file. The argument named t in this
+listing is the ticket. The clock is part of the state s.
+
+\begin{CodeBlock}
+theorem executionGate_sound (s : State) (t : Ticket)
+    (h : executionGate s t = true) :
+    CurrentAtExecution s t :=
+  ((executionGate_exact s t).mp h).2
+\end{CodeBlock}
+
+The method .mp selects the forward implication of the equivalence.
+Applying it to h gives a proof of a conjunction. Its two components are
+the cached approval and the five current facts. The final .2 selects the
+second component. This is the modus ponens of Section 4 followed by one
+projection.
+
+Lean 4.38.0-rc2 accepted the equivalence, the implication above and
+three rejection lemmas covering a version mismatch, expiry and
+revocation. Their only reported axiom dependency was \emph{propext},
+which identifies logically equivalent propositions. Three concrete
+checks for the trace, reapproval and expiry used no axioms.
+
+Model execution by an ordered sequence of events. A use event reads the
+state immediately preceding it and records a grant in that same event
+exactly when \(E=1\). This is our atomicity assumption. If the read and
+the grant are separate events, the ordering read, revoke, grant permits
+the last event to use a true result about an obsolete state. The Lean
+implication still holds for the state supplied to it. It makes no claim
+that an implementation enforces the event order.
+
+The model assumes an authentic ticket, one authoritative history, a
+common clock and mediation of every privileged operation {[}8,9{]}. Two
+replicas that independently assign the same version to different
+policies defeat a version comparison. A deployment needs a single
+ordering of updates or a way of detecting incompatible histories and
+withholding the operation.
+
+Suppose approval is restored at time 3 under version 2. All the
+permission flags again allow the operation, and the old ticket has yet
+to expire. Why check the version too? Our policy requires a new ticket
+after any invalidating change. Version equality enforces that
+requirement only if each such change advances the version and no version
+is reused. An implementation with bounded integers must handle
+wraparound.
+
+\subsection{A bound for delayed
+revocation}\label{a-bound-for-delayed-revocation}
+
+The theorem concerns an authoritative snapshot. A replica using an old
+snapshot has only a claim about that old state. A limited quantitative
+conclusion is nevertheless possible with additional assumptions.
+
+In a separate scenario, revocation persists from authoritative time
+\(\tau\). Each replica applies the update before any decision at
+\(\tau+\Delta\) or later and never rolls back. Clocks are accurate. A
+pre-existing ticket issued at \(i\le\tau\) expires at \(e\le i+L\).
+Stale approval cannot issue or renew a ticket after revocation, and
+every new privileged operation passes the gate. Any stale acceptance at
+\(t\ge\tau\) must then satisfy
+
+\[
+t<\min\{\tau+\Delta,e\}
+\le\tau+\min\{\Delta,L\}.
+\]
+
+Indeed the update blocks every use from \(\tau+\Delta\) onward, expiry
+blocks every use from \(e\) onward, and \(e\le i+L\le\tau+L\). On the
+common integer clock, the number of possible stale time slots is at most
+
+\[
+\max\{0,\min\{\Delta,e-\tau\}\}.
+\]
+
+Subtraction here is in the integers. This counts slots, not requests.
+There are none if \(\Delta=0\) or \(e\le\tau\), in particular when
+\(L=0\). For \(\tau=1,\Delta=5,e=4\), only slots 1, 2 and 3 remain. A
+revocation and a later use may share a tick. If a local clock can lag by
+at most \(s\) ticks, replace \(e\) in the slot count by \(e+s\), keeping
+the update deadline on authoritative time. Open sessions require a
+separate rule.
+
+\subsection{From one step to every
+step}\label{from-one-step-to-every-step}
+
+For a general controlled system, let \(I(s)\) be a required invariant
+and \(F(s,a)\) the set of possible successor states covered by its
+model. Assume \(I(s_0)\), and assume
+
+\[
+I(s)\land\operatorname{Admit}(s,a)
+\ \Longrightarrow\
+\forall s'\in F(s,a),\ I(s').
+\]
+
+If every actual transition is one of these covered successors of an
+admitted action, induction gives \(I(s_t)\) at every finite step of
+every covered execution. The model must include the environmental
+transitions to which the claim applies. A gate observing only part of
+the state must establish preservation for all compatible states, or
+obtain more evidence.
+
+The induction allows arbitrary proposals, including bad ones. It depends
+on enforcing the gate and covering every relevant transition. Shielding
+uses the same separation between a learning objective and enforcement of
+a stated safety property {[}10{]}. If no admitted action is available, a
+fallback needs its own justification. A physical process can become
+unsafe while its controller waits.
+
+Policy revision also requires a check. If \(I\) is a fixed protected
+requirement and version \(j\) replaces the admission rule, the
+preservation implication must hold for the new rule before it is
+enabled. Version labels prevent use of obsolete permissions. A separate
+proof must show that the new policy preserves \(I\).
+
+\section{What can be decided from what we
+see?}\label{what-can-be-decided-from-what-we-see}
+
+At two minutes past noon consider two possible histories. In one,
+approval has persisted. In the other, the revocation in Table 1 has
+occurred. The clock and the ticket agree in both histories. Any
+deterministic rule that sees just those two inputs must give the same
+answer in both. The execution policy requires opposite answers. This
+obstacle already arises with two states, without arithmetic or
+self-reference.
+
+\subsection{How many answers can be
+right?}\label{how-many-answers-can-be-right}
+
+Consider six equally likely states. The system sees only a letter, and
+the two digits after each letter give the decisions required in its two
+states. Write \(1\) for grant and \(0\) for deny.
+
+\[
+A:\ (1,1),\qquad B:\ (1,0),\qquad C:\ (0,0).
+\]
+
+The middle pair represents the two histories. If a decision is
+compulsory, the best possible score is five out of six. If every answer
+given must be correct, the system must defer both cases in \(B\). It can
+answer four out of six. Denial counts as an answer. Deferral leaves the
+question open.
+
+Here is the general calculation. Partition a nonempty finite space of
+\(m\) equally likely states into classes \(U\) of identical
+observations. Let \(n_0(U)\) and \(n_1(U)\) count the required denials
+and grants. A class is \emph{pure} if all its states call for the same
+decision. Write \(\mathcal P\) for the collection of pure classes.
+
+\textbf{Proposition 2 (Two attainable bounds).} Among rules using only
+the observation, the greatest accuracy of a rule that always answers and
+the greatest coverage of a rule that never errs are, respectively,
+
+\[
+A_{\max}=\frac{1}{m}\sum_U\max\{n_0(U),n_1(U)\},
+\qquad
+\gamma_0=\frac{1}{m}\sum_{U\in\mathcal P}|U|.
+\]
+
+\emph{Proof.} On each class a total rule must choose one label. Choosing
+a majority label attains the larger count. In a mixed class either label
+is wrong somewhere, so an error-free rule must defer. On each pure class
+it may give the common label. The choices in distinct classes are
+independent. A randomized rule uses the same distribution of actions
+throughout a class. A mixture cannot beat the larger count, and any
+positive probability of answering in a mixed class gives positive
+probability of error.~\(\square\)
+
+To see the connection with selective classification {[}11{]}, write
+\(D\) for the event that the rule gives a decision and \(W\) for the
+event of a wrong decision. Then
+
+\[
+\gamma=\Pr(D),\qquad R_{\mathrm{sel}}=\frac{\Pr(W\cap D)}{\Pr(D)}\quad(\gamma>0).
+\]
+
+Deferring on all six states makes the denominator zero. Deferring only
+on \(B\) and answering correctly elsewhere gives coverage \(2/3\) with
+zero conditional error. The union of the pure classes in Proposition 2
+is precisely the union of the lower approximations of the two decision
+sets in Pawlak's terminology {[}12{]}.
+
+The lemma in Section 5 now gives a certificate interpretation of the
+second bound. Restrict its domain to the union of the pure classes. A
+finite lookup table certifies every answer there. In a mixed class any
+certificate accepted for one state passes the very same check for the
+other state. Soundness rules out either answer on that class. This
+argument assumes that the certificate is an arbitrary proposal. A
+trusted fresh measurement changes the observation map itself.
+
+In \(B\) the only possibilities are uninterrupted approval and the
+single revocation in Table 1. An authenticated reading of the current
+revocation bit splits this pair into two singletons. Both bounds become
+\(6/6\). The source code enumerates all \(3^3=27\) rules before the
+split and \(3^4=81\) afterwards, counting grant, deny and defer as the
+three choices.
+
+Now compare two histories at the same later time \(t=3\). In one,
+approval has continued. In the other, the authority has revoked and then
+restored it. Both revocation bits are \(0\), yet the old ticket passes
+in only the first history. The versions distinguish the two. A bit that
+sufficed in one model has ceased to suffice in another.
+
+Return to the six states. Suppose a deferral costs one unit and an
+authenticated query of the revocation bit at execution costs \(k\)
+units. Wrong decisions are forbidden and correct decisions are free. The
+observer already knows how to act on \(A\) and \(C\). On \(B\), which
+occurs with probability \(2/6\), the observer must query or defer. The
+least expected cost per request is
+
+\[
+\frac{1}{3}\min\{1,k\},\qquad k\ge0.
+\]
+
+Suppose instead that the query costs \(k\) even if late. With
+conditional probability \(q\) on \(B\) it returns by the deadline with a
+result valid at commit. Otherwise the system must defer at unit cost.
+With at most one query, its expected cost on \(B\) is \(k+1-q\). The
+optimal cost per request and, when querying on \(B\), the coverage are
+
+\[
+C^*=\frac{1}{3}\min\{1,k+1-q\},\qquad
+\gamma_{\mathrm{query}}=\frac{2}{3}+\frac{q}{3}.
+\]
+
+Querying is strictly cheaper exactly when \(k<q\). At \(k=0.3,q=0.8\) it
+costs \(1/6\) per request and covers \(14/15\). An authentic reply that
+describes only the past does not count as a success. The two numbers are
+illustrative inputs, not measured latencies.
+
+\subsection{What can a run of successes tell
+us?}\label{what-can-a-run-of-successes-tell-us}
+
+In the six-state example we were given the entire population. Now
+suppose we have only a sample of \(n\) requests from a fixed population
+under a fixed system and reference policy. Let \(p\) be the probability
+per request of a forbidden grant. This counts one kind of error over
+\emph{all} requests. Assume the error indicators are independent
+Bernoulli variables with common parameter \(p\). If \(X\) counts the
+errors, then
+
+\[
+\Pr_p(X=0)=(1-p)^n.
+\]
+
+For finite \(n\) and \(0<p<1\), zero errors remain possible. Fix
+\(n\ge1\) in advance and choose a confidence level \(1-\alpha\), with
+\(0<\alpha<1\). After zero errors, solving \((1-p_U)^n=\alpha\) gives
+the exact one-sided Clopper--Pearson upper confidence bound {[}13{]}
+
+\[
+p_U=1-\alpha^{1/n}.
+\]
+
+At \(n=200\) and \(\alpha=0.05\), it is approximately \(0.014867\). To
+make the zero-error bound at most \(0.01\), the smallest prespecified
+sample size is
+
+\[
+\left\lceil\frac{\log(0.05)}{\log(0.99)}\right\rceil=299.
+\]
+
+At 298 the bound is approximately \(0.010002\). At 299 it falls to
+\(0.009969\). The confidence level describes the coverage of the
+procedure over repeated samples. It assigns no posterior probability to
+a fixed \(p\).
+
+If each session has one independent Bernoulli error indicator and all
+requests in a session repeat it, 300 requests in 30 sessions yield only
+30 independent trials. With no errors, the 95\% upper limit for that
+common parameter is about \(0.0950\). With unequal session sizes the
+request-level target may itself differ. Adaptive requests, changes of
+policy and distribution shifts require a new sampling argument. This
+bound estimates an error rate under a model. It cannot certify the
+universal implication of Section 5.
+
+For a fixed loss \(c_F\) per forbidden grant the same calculation bounds
+the corresponding expected loss per request by \(c_Fp_U\), at the same
+confidence level. A gate that denies every request has zero such loss.
+To evaluate its usefulness one must also count the cost of denying
+legitimate work and the cost of deferring decisions.
+
+\subsection{A question to ask at the
+gate}\label{a-question-to-ask-at-the-gate}
+
+A model may propose when to query. The authority determines what counts
+as current evidence. A reviewer who sees only \(B\) faces the same
+mathematical limit as the machine. To change the decision while keeping
+the specification fixed, the reviewer must obtain evidence that
+distinguishes the histories.
+
+Can an AI system be correct on every answer it releases and remain under
+control at every step? A sound release rule can ensure the first
+guarantee. For the second, specify the invariant, establish it initially
+and prove that every possible transition preserves it. This argument
+covers an implementation only to the extent that the model covers all
+its actual transitions. Whether the system can also answer every request
+depends on its information and task. In our six-state example one fresh
+bit suffices. For theoremhood in \(T\), even a lossless code does not
+yield a decision procedure.
+
+At noon the searcher has ruled out a million candidates. At two minutes
+past noon the ticket is still unexpired but the permission has been
+withdrawn. At four minutes past noon even a replica that missed the
+update can reject the ticket on time alone. Why does one cutoff settle
+its question while the other leaves it open? The search deadline limits
+effort. The ticket's expiry is part of the rule being checked.
+
+\section*{Code and reproducibility}\label{code-and-reproducibility}
+\addcontentsline{toc}{section}{Code and reproducibility}
+
+The companion gives the complete Lean definitions of State, Ticket,
+CurrentAtExecution and both gates, with the original Lean 4.38.0-rc2
+validation records. The two listings above are excerpts. Python
+enumerates the six-state rules and checks the timing and cost examples.
+These finite checks complement the proofs. They do not model an
+operating server.
+
+
+\begingroup\small
+\begin{thebibliography}{99}
+
+\bibitem{r1} Incatasciato GL, Sánchez Terraf P. Chain bounding, the leanest proof of
+Zorn's lemma, and an illustration of computerized proof formalization.
+American Mathematical Monthly. 2026;133(1):55--66.
+
+\bibitem{r2} Avigad J. Computability and incompleteness. Lecture notes. Pittsburgh:
+Carnegie Mellon University; 2007 Jan 9. Sections 4.3--4.7. Available
+from:
+\url{https://www.andrew.cmu.edu/user/avigad/Teaching/candi_notes.pdf}
+
+\bibitem{r3} Marks A. Computability theory. Lecture notes. Berkeley: University of
+California, Berkeley; 2024 Feb 25. Sections 11--13. Available from:
+\url{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf}
+
+\bibitem{r4} Gödel K. Über formal unentscheidbare Sätze der Principia Mathematica und
+verwandter Systeme I. Monatshefte für Mathematik und Physik.
+1931;38:173--198. \href{https://doi.org/10.1007/BF01700692}{\nolinkurl{doi:10.1007/BF01700692}}.
+
+\bibitem{r5} Rosser B. Extensions of some theorems of Gödel and Church. Journal of
+Symbolic Logic. 1936;1(3):87--91. \href{https://doi.org/10.2307/2269028}{\nolinkurl{doi:10.2307/2269028}}.
+
+\bibitem{r6} Avigad J, de Moura L, Kong S, Ullrich S. Theorem proving in Lean 4
+{[}Internet{]}. With contributions from the Lean community; {[}cited
+2026 Dec 29{]}. Sections 3 and 12. Available from:
+\url{https://lean-lang.org/theorem_proving_in_lean4/}
+
+\bibitem{r7} The Lean Developers. The Lean language reference {[}Internet{]}. Version
+4.38.0-rc2; {[}cited 2026 Dec 29{]}. Sections 2, 8, and Validating a
+Lean Proof. Available from:
+\url{https://lean-lang.org/doc/reference/4.38.0-rc2/}
+
+\bibitem{r8} National Institute of Standards and Technology. Security and privacy
+controls for information systems and organizations. Gaithersburg (MD):
+NIST; 2020. Special Publication 800-53 Rev.~5. Control AC-25, Reference
+Monitor. \href{https://doi.org/10.6028/NIST.SP.800-53r5}{\nolinkurl{doi:10.6028/NIST.SP.800-53r5}}.
+
+\bibitem{r9} Rose S, Borchert O, Mitchell S, Connelly S. Zero trust architecture.
+Gaithersburg (MD): NIST; 2020. Special Publication 800-207. Section 3.
+\href{https://doi.org/10.6028/NIST.SP.800-207}{\nolinkurl{doi:10.6028/NIST.SP.800-207}}.
+
+\bibitem{r10} Alshiekh M, Bloem R, Ehlers R, Könighofer B, Niekum S, Topcu U. Safe
+reinforcement learning via shielding. Proceedings of the AAAI Conference
+on Artificial Intelligence. 2018;32(1):2669--2678.
+\href{https://doi.org/10.1609/aaai.v32i1.11797}{\nolinkurl{doi:10.1609/aaai.v32i1.11797}}.
+
+\bibitem{r11} Geifman Y, El-Yaniv R. Selective classification for deep neural
+networks. Advances in Neural Information Processing Systems. 2017;30.
+Available from:
+\url{https://proceedings.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}
+
+\bibitem{r12} Pawlak Z. Rough sets. International Journal of Computer \& Information
+Sciences. 1982;11(5):341--356. \href{https://doi.org/10.1007/BF01001956}{\nolinkurl{doi:10.1007/BF01001956}}.
+
+\bibitem{r13} Clopper CJ, Pearson ES. The use of confidence or fiducial limits
+illustrated in the case of the binomial. Biometrika.
+1934;26(4):404--413. \href{https://doi.org/10.1093/biomet/26.4.404}{\nolinkurl{doi:10.1093/biomet/26.4.404}}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-29",
+  "python_implementation": "CPython",
+  "python_version": "3.12.16",
+  "python_version_full": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "standard_library_only": true,
+  "isolated_mode": true,
+  "runs": [
+    {
+      "source_file": "check_observations.py",
+      "source_sha256": "8e385d2d9c81446e0f676d75bc96be5e6a81c7822ff5f379cc41e5d2014fc9a8",
+      "command": [
+        "python",
+        "-I",
+        "check_observations.py"
+      ],
+      "exit_code": 0,
+      "stdout_file": "check_observations_output.txt",
+      "stdout_sha256": "82f5958a77fae9ed9e0bd7ed140b89103fb41796641adfd9bd131983dc873511",
+      "stderr": ""
+    },
+    {
+      "source_file": "check_timing.py",
+      "source_sha256": "22e2552e272ffeef38617c94af8083500f8f8f72ca2d53f2a2133e3d60607e77",
+      "command": [
+        "python",
+        "-I",
+        "check_timing.py"
+      ],
+      "exit_code": 0,
+      "stdout_file": "check_timing_output.txt",
+      "stdout_sha256": "bb2407761ff77392a96d4d0e341e21d31a8884b26d712bfbab5935af3c2b1ee7",
+      "stderr": ""
+    },
+    {
+      "source_file": "numerical_examples.py",
+      "source_sha256": "dc7c3333ba0144663afc7d761476f3c0b960a55a3e3cca5086b7ddb6e6e3dc6e",
+      "command": [
+        "python",
+        "-I",
+        "numerical_examples.py"
+      ],
+      "exit_code": 0,
+      "stdout_file": "numerical_examples_output.txt",
+      "stdout_sha256": "b387ea7d3186f8ca2f68f38146f02be6791ae28a2addf6e07d906c07e6f1087e",
+      "stderr": ""
+    },
+    {
+      "source_file": "verify_examples.py",
+      "source_sha256": "12fa96b12266b940f727770f69413bce1f6d1260a0abdcfd4c8005f911e802a9",
+      "command": [
+        "python",
+        "-I",
+        "verify_examples.py"
+      ],
+      "exit_code": 0,
+      "stdout_file": "verify_examples_output.txt",
+      "stdout_sha256": "bcdb6f6fc36a3d011cb5e3d34b7c4a00e519f0e50aefbb518907874db4bb6863",
+      "stderr": ""
+    }
+  ],
+  "scope": "Integer and substitution examples, three explicit doubling witnesses, two finite observation partitions with 64 binary labelings, query cost, and exact rational verification of the 298/299 boundary."
+}
