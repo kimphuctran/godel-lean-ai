@@ -1,9 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gödel, Lean & AI · Kim Phuc Tran</title><meta name="description" content="Explore Gödel numbering, check proofs in Lean, and test decisions with incomplete information.">
-<link rel="stylesheet" href="lab.css"><script defer src="translations.js"></script><script defer src="examples.js"></script><script defer src="lab.js"></script></head>
+<link rel="stylesheet" href="lab.css"><script defer src="translations.js"></script><script defer src="examples.js"></script><script defer src="lab.js"></script><style id="learning-guide-style">
+.learning-guide{margin:1rem 0 1.35rem;grid-column:1/-1}
+.learning-guide .lg-copy{display:none;margin:0;padding:14px 18px;gap:14px 24px;grid-template-columns:0.91fr 1.05fr 1.04fr;background:#fff;color:#254255;border:1px solid #d5e2e5;border-inline-start:4px solid var(--a,var(--teal,#08675e));border-radius:8px;line-height:1.5;text-align:start;font-size:0.9rem}
+html:lang(en) .lg-copy[lang="en"],html:lang(fr) .lg-copy[lang="fr"],html:lang(nl) .lg-copy[lang="nl"],html:lang(vi) .lg-copy[lang="vi"]{display:grid}
+.learning-guide .lg-copy dt{color:var(--a,var(--teal,#08675e));font-size:.84rem;font-weight:700;line-height:1.4;margin:0 0 .25rem;padding:0}
+.learning-guide .lg-copy dd{font:inherit;color:inherit;margin:0;padding:0;text-align:start;overflow-wrap:anywhere}
+@media(max-width:780px){.learning-guide .lg-copy{grid-template-columns:1fr;padding:12px 14px;gap:10px;font-size:.875rem}.learning-guide .lg-copy dt{margin-bottom:2px}}
+</style>
+</head>
 <body><header><div class="wrap top"><a class="brand" href="https://sites.google.com/view/kim-phuc-tran">Kim Phuc Tran <small>Mathematics · AI · HCLM</small></a><div class="links"><a href="paper/preprint.pdf" data-t="paper">Preprint (EN)</a><a href="paper/preprint-vi.pdf">PDF (VI)</a><a href="https://github.com/kimphuctran/godel-lean-ai">GitHub</a><label class="sr" for="lang">Language</label><select id="lang"><option value="en">English</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="vi">Tiếng Việt</option></select></div></div></header>
 <main class="wrap"><div class="intro"><h1 data-t="title">What a proof checker can promise</h1><p data-t="intro"></p></div>
+<div class="learning-guide">
+  <dl class="lg-copy" lang="en">
+    <div><dt>Purpose</dt><dd>See what a formal proof can guarantee about an AI decision.</dd></div>
+    <div><dt>Learning objective</dt><dd>Encode and decode a formula, inspect a proof in Lean, then compare the coverage of two rules on six cases.</dd></div>
+    <div><dt>Why it matters</dt><dd>A proof checks a rule under stated assumptions. Which facts would the system need to apply it?</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="fr">
+    <div><dt>But de l’expérience</dt><dd>Comprendre ce qu’une preuve formelle peut garantir sur une décision d’IA.</dd></div>
+    <div><dt>Objectif pratique</dt><dd>Codez et décodez une formule, examinez une preuve dans Lean, puis comparez le nombre de cas traités par deux règles sur six exemples.</dd></div>
+    <div><dt>Enjeu</dt><dd>Une preuve établit un résultat sous certaines hypothèses. De quelles informations le système a-t-il besoin pour appliquer la règle ?</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="nl">
+    <div><dt>Doel</dt><dd>Ontdek wat een formeel bewijs over een AI-beslissing kan garanderen.</dd></div>
+    <div><dt>Leerdoel</dt><dd>Codeer en decodeer een formule, bekijk een bewijs in Lean en vergelijk hoeveel van de zes gevallen twee regels afhandelen.</dd></div>
+    <div><dt>Waarom dit telt</dt><dd>Een bewijs geldt onder bepaalde aannames. Welke feiten heeft het systeem nodig om de regel toe te passen?</dd></div>
+  </dl>
+  <dl class="lg-copy" lang="vi">
+    <div><dt>Mục đích</dt><dd>Tìm hiểu một chứng minh hình thức có thể bảo đảm điều gì về quyết định của AI.</dd></div>
+    <div><dt>Mục tiêu thực hành</dt><dd>Mã hóa rồi giải mã một công thức, xem chứng minh trong Lean và đếm xem mỗi quy tắc xử lý được bao nhiêu trong sáu tình huống.</dd></div>
+    <div><dt>Ý nghĩa</dt><dd>Chứng minh dựa trên những giả thiết cụ thể. Hệ thống cần biết thêm điều gì để áp dụng quy tắc?</dd></div>
+  </dl>
+</div>
 <nav class="steps" aria-label="Experiments"><button data-tab="godel" aria-pressed="true"><span>01</span> <b data-t="tab1"></b></button><button data-tab="lean" aria-pressed="false"><span>02</span> <b data-t="tab2"></b></button><button data-tab="ai" aria-pressed="false"><span>03</span> <b data-t="tab3"></b></button></nav>
 <section id="godel" class="experiment"><div class="heading"><h2 data-t="gtitle"></h2><p data-t="gintro"></p></div><div class="layout"><div class="panel"><h3 data-t="tokens"></h3><div id="alphabet" class="tokens"></div><p class="muted small" data-t="alphabetNote"></p><label for="expr" data-t="expr"></label><input id="expr" type="text" value="0 = S 0" maxlength="160" spellcheck="false"><div id="presets" class="row"><button data-expr="0 = 0">0 = 0</button><button data-expr="0 = S 0">0 = S0</button><button data-expr="S 0 = S 0">S0 = S0</button><button data-expr="x0 = x0">x₀ = x₀</button></div><button id="encode" class="primary" data-t="encode"></button><label for="subnum" data-t="substitution"></label><div class="inline"><input id="subnum" type="number" min="0" max="6" value="2"><button id="sub" data-t="sub"></button></div><p class="muted small" data-t="subNote"></p></div><div class="panel"><h3 data-t="result"></h3><div id="factorRows" class="factors"></div><div class="number-box"><span data-t="number"></span><strong id="encoded" aria-live="polite"></strong><small id="digitCount"></small></div><label for="decodeInput" data-t="decodeLabel"></label><div class="inline"><input id="decodeInput" type="text" inputmode="numeric" maxlength="800" value="15750"><button id="decode" data-t="decode"></button></div><output id="decoded" class="feedback" aria-live="polite"></output><p class="note" data-t="glesson"></p></div></div><div class="callout"><strong data-t="limits"></strong><p data-t="godelLimit"></p></div></section>
 <section id="lean" class="experiment" hidden><div class="heading"><h2 data-t="ltitle"></h2><p data-t="lintro"></p></div><div class="layout leanLayout"><div class="panel"><h3 data-t="examples"></h3><div id="leanChoices" class="choices"></div><div class="note"><strong data-t="whatLook"></strong><p id="leanHint"></p></div><p class="muted small" data-t="leanScope"></p><a href="reproducibility/README.md" data-t="records"></a></div><div class="panel"><label for="leanSource" data-t="source"></label><textarea id="leanSource" spellcheck="false" rows="14"></textarea><div class="row"><a class="button primary" id="openLean" target="_blank" rel="noopener noreferrer" data-t="launch" href="https://live.lean-lang.org/"></a><button id="copyLean" data-t="copy"></button><button id="resetLean" data-t="reset"></button></div><p class="muted small" data-t="remote"></p><output id="copyStatus" aria-live="polite"></output></div></div><div class="callout"><strong data-t="limits"></strong><p data-t="leanLimit"></p></div></section>
