@@ -44,6 +44,10 @@ Start with [modus ponens](reproducibility/LogicExample.lean), then compare the [
 
 [Verification notes and assumptions](reproducibility/README.md) · [Recorded Lean output](reproducibility/DynamicAccess_observed_output.txt)
 
+## Project history
+
+My interest in the limits of automated reasoning grew out of my research and teaching in 2016–2023. What can a proof checker conclude when a search ends without finding a proof? I returned to this question in the December 2026 preprint and shared the Lean examples and interactive lab here. — Kim Phuc Tran
+
 ## Preprint and citation
 
 Kim Phuc Tran (2026). *What a Proof Checker Can Promise: Gödel, Lean, and AI*. Author preprint, 29 December 2026. [English PDF](paper/preprint.pdf) · [Vietnamese translation](paper/preprint-vi.pdf)
